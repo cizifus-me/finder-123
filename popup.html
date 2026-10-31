@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>12.3 키워드 파인더</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    /* Edit Form */
+    #editForm {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 16px;
+      display: none;
+      margin-bottom: 20px !important;
+    }
+
+    #editForm h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--gray-700);
+    }
+
+    #editForm label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.75rem;
+      color: var(--gray-600);
+    }
+
+    #editForm input[type="text"],
+    #editForm textarea,
+    #editForm select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    #editForm input[type="text"]:focus,
+    #editForm textarea:focus,
+    #editForm select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+    }
+
+    #editForm input[type="text"]::placeholder,
+    #editForm textarea::placeholder {
+      color: var(--gray-400);
+      font-size: 0.75rem;
+    }
+
+    #saveEditBtn {
+      background-color: var(--success);
+      color: white;
+      border: none;
+      padding: 5px 14px;
+      border-radius: 24px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    #saveEditBtn:hover { opacity: 0.9; }
+
+    #cancelEditBtn {
+      background-color: var(--gray-400);
+      color: white;
+      border: none;
+      padding: 5px 14px;
+      border-radius: 24px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    #cancelEditBtn:hover { opacity: 0.9; }
+
+    #downloadEditBtn {
+      background-color: #FCC419;
+      color: white;
+      border: none;
+      padding: 5px 14px;
+      border-radius: 24px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    #downloadEditBtn:hover { opacity: 0.9; }
+
+    /* Color Chips */
+    .color-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .color-chip {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      position: relative;
+    }
+
+    .color-chip:hover { transform: scale(1.1); }
+
+    .color-chip.selected {
+      outline: 2px solid var(--primary-light);
+      outline-offset: 2px;
+    }
+
+    .color-chip.selected::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 0.8rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* Settings */
+    .setting-options { margin-bottom: 12px; }
+
+    .setting-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      cursor: pointer;
+    }
+
+    .setting-option input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Info icon */
+    .label-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .info-icon {
+      color: var(--primary-light);
+      font-size: 0.8rem;
+    }
+
+    .info-icon:hover { color: var(--accent); transition: color 0.2s; }
+
+    /* Hidden inputs */
+    #jsonInput, #restoreInput {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h3>
+      <span class="dot"></span>
+      12.3 Finder<span id="extVersion"></span>
+    </h3>
+    <div class="header-right">
+      <span class="active-count" id="activeCount"></span>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-title" data-i18n="sidebar.menu">Menu</div>
+      <a href="#" class="menu-item active">
+        <i class="fa-solid fa-layer-group"></i>
+        <span data-i18n="sidebar.lists">Lists</span>
+      </a>
+      <a href="howtouse.html" class="menu-item">
+        <i class="fa-solid fa-book-open"></i>
+        <span data-i18n="sidebar.guide">Guide</span>
+      </a>
+      <a href="notice.html" class="menu-item">
+        <i class="fa-solid fa-bell"></i>
+        <span data-i18n="sidebar.notice">Notice</span>
+      </a>
+      <div class="menu-divider"></div>
+      <div class="sidebar-title" data-i18n="sidebar.more">More</div>
+      <a href="sync.html" class="menu-item">
+        <i class="fa-solid fa-cloud"></i>
+        <span data-i18n="sidebar.sync">Sync</span>
+      </a>
+      <a href="coffee.html" class="menu-item">
+        <i class="fa-solid fa-heart"></i>
+        <span data-i18n="sidebar.support">Support</span>
+      </a>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <div class="page-title" data-i18n="page.title">Keyword Lists</div>
+      <div class="page-subtitle" data-i18n="page.subtitle">Manage your highlight keyword groups</div>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <button id="newListBtn" class="action-btn primary">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="btn.newList">New List</span>
+        </button>
+        <button id="newGroupBtn" class="action-btn outline">
+          <i class="fa-solid fa-folder-plus"></i> <span data-i18n="btn.newGroup">New Group</span>
+        </button>
+        <button id="importBtn" class="action-btn outline">
+          <i class="fa-solid fa-file-import"></i> <span data-i18n="btn.import">Import</span>
+        </button>
+        <button id="backupBtn" class="action-btn outline">
+          <i class="fa-solid fa-cloud-arrow-down"></i> <span data-i18n="btn.backup">Backup</span>
+        </button>
+        <button id="restoreBtn" class="action-btn outline">
+          <i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="btn.restore">Restore</span>
+        </button>
+      </div>
+
+      <!-- Hidden file inputs -->
+      <input type="file" id="jsonInput" accept=".json" />
+      <input type="file" id="restoreInput" accept=".json" />
+
+      <div id="fileList"></div>
+
+      <div id="editForm">
+        <h4 data-i18n="edit.heading">리스트 수정</h4>
+        <label data-i18n="edit.labelTitle">제목</label>
+        <input type="text" id="editTitle" />
+
+        <label data-i18n="edit.labelDesc">설명</label>
+        <input type="text" id="editDescription" />
+
+        <label data-i18n="edit.labelKeywords">찾을 키워드</label>
+        <textarea id="editList" data-i18n-placeholder="edit.placeholderKeywords" placeholder="키워드가 여러개일 경우 콤마로 구분"></textarea>
+
+        <div class="label-container">
+          <label data-i18n="edit.labelCondition">조건 키워드</label>
+          <i class="fa-solid fa-circle-info info-icon"
+             style="cursor: pointer; margin-left: 4px;"
+             data-i18n-title="edit.conditionInfo"
+             title="조건 키워드 사용법 보기"
+             onclick="window.location.href='howtouse.html#condition-keywords'"></i>
+        </div>
+        <textarea id="editCondition" data-i18n-placeholder="edit.placeholderCondition" placeholder="공백일 경우 조건을 체크하지 않습니다."></textarea>
+
+        <label data-i18n="edit.labelColor">하이라이트 컬러</label>
+        <div class="color-chips">
+          <div class="color-chip" data-color="#E61E2B" style="background-color: #E61E2B;"></div>
+          <div class="color-chip" data-color="#FF6B6B" style="background-color: #FF6B6B;"></div>
+          <div class="color-chip" data-color="#FF9F1C" style="background-color: #FF9F1C;"></div>
+          <div class="color-chip" data-color="#FCC419" style="background-color: #FCC419;"></div>
+          <div class="color-chip" data-color="#51CF66" style="background-color: #51CF66;"></div>
+          <div class="color-chip" data-color="#087F5B" style="background-color: #087F5B;"></div>
+          <div class="color-chip" data-color="#10B981" style="background-color: #10B981;"></div>
+          <div class="color-chip" data-color="#339AF0" style="background-color: #339AF0;"></div>
+          <div class="color-chip" data-color="#3B82F6" style="background-color: #3B82F6;"></div>
+          <div class="color-chip" data-color="#8B5CF6" style="background-color: #8B5CF6;"></div>
+          <div class="color-chip" data-color="#5F3DC4" style="background-color: #5F3DC4;"></div>
+          <div class="color-chip" data-color="#7048E8" style="background-color: #7048E8;"></div>
+          <div class="color-chip" data-color="#F06595" style="background-color: #F06595;"></div>
+          <div class="color-chip" data-color="#FF8787" style="background-color: #FF8787;"></div>
+          <div class="color-chip" data-color="#000000" style="background-color: #000000;"></div>
+        </div>
+
+        <div class="setting-options">
+          <label class="setting-option">
+            <input type="checkbox" id="capSetting">
+            <span data-i18n="edit.capSetting">CAP 설정 (대소문자 구분 없이 검색)</span>
+          </label>
+          <label class="setting-option">
+            <input type="checkbox" id="spaceSetting">
+            <span data-i18n="edit.spaceSetting">SPACE 설정 (공백 무시)</span>
+          </label>
+          <label class="setting-option">
+            <input type="checkbox" id="alertToggle">
+            <span data-i18n="edit.alertSetting">알림창 사용</span>
+          </label>
+        </div>
+
+        <div style="display: flex; justify-content: flex-start; gap: 8px;">
+          <div style="display: flex; gap: 8px;">
+            <button id="saveEditBtn">
+              <i class="fa-solid fa-check"></i> <span data-i18n="edit.save">저장</span>
+            </button>
+            <button id="cancelEditBtn">
+              <i class="fa-solid fa-xmark"></i> <span data-i18n="edit.cancel">취소</span>
+            </button>
+          </div>
+          <div style="margin-left: auto;">
+            <button id="downloadEditBtn">
+              <i class="fa-solid fa-download"></i> <span data-i18n="edit.download">다운로드</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="storage-bar">
+      <i class="fa-solid fa-database"></i>
+      <div class="bar"><div class="bar-fill" id="storageBarFill"></div></div>
+      <span id="storageInfo">0KB / 10MB</span>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="ko">KO</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <span><a href="coffee.html">12.3 Finder v2.0</a></span>
+  </footer>
+  <script src="i18n.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-auth.js"></script>
+  <script src="sync.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

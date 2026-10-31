@@ -1,0 +1,15 @@
+{
+    "title": "IT 용어",
+    "description": "IT 관련 주요 키워드",
+    "conditionKeywords": [
+        "기술",
+        "개발"
+    ],
+    "listKeywords": [
+        "클라우드",
+        "AI",
+        "블록체인"
+    ],
+    "highlightColor": "#CC3517",
+    "enabled": true
+}

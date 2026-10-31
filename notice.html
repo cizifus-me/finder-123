@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>12.3 키워드 파인더 공지사항</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .content { overflow-y: auto; padding: 20px; }
+
+    .notice-item {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .notice-item:hover { border-color: var(--primary-light); }
+
+    .notice-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    .notice-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--gray-700);
+    }
+
+    .notice-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gray-500);
+      font-size: 0.75rem;
+    }
+
+    .notice-date {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .notice-content {
+      display: none;
+      color: var(--gray-600);
+      font-size: 0.75rem;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--gray-200);
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .notice-content.active { display: block; }
+
+    .loading {
+      padding: 12px;
+      text-align: center;
+      color: var(--gray-500);
+      font-size: 0.85rem;
+    }
+
+    .error {
+      padding: 12px;
+      text-align: center;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h3>
+      <span class="dot"></span>
+      12.3 Finder
+    </h3>
+    <div class="header-right">
+      <span class="active-count" data-i18n="notice.headerLabel">공지사항</span>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <div class="sidebar-title" data-i18n="sidebar.menu">메뉴</div>
+      <a href="popup.html" class="menu-item">
+        <i class="fa-solid fa-layer-group"></i>
+        <span data-i18n="sidebar.lists">리스트</span>
+      </a>
+      <a href="howtouse.html" class="menu-item">
+        <i class="fa-solid fa-book-open"></i>
+        <span data-i18n="sidebar.guide">사용법</span>
+      </a>
+      <a href="notice.html" class="menu-item active">
+        <i class="fa-solid fa-bell"></i>
+        <span data-i18n="sidebar.notice">공지사항</span>
+      </a>
+      <div class="menu-divider"></div>
+      <div class="sidebar-title" data-i18n="sidebar.more">더 보기</div>
+      <a href="sync.html" class="menu-item">
+        <i class="fa-solid fa-cloud"></i>
+        <span data-i18n="sidebar.sync">동기화</span>
+      </a>
+      <a href="coffee.html" class="menu-item">
+        <i class="fa-solid fa-heart"></i>
+        <span data-i18n="sidebar.support">후원</span>
+      </a>
+    </div>
+
+    <div class="content">
+      <div class="page-title" data-i18n="notice.pageTitle">공지사항</div>
+      <div class="page-subtitle" data-i18n="notice.pageSubtitle">업데이트 및 공지</div>
+      <div id="noticeList">
+        <div class="loading" data-i18n="notice.loading">공지사항을 불러오는 중...</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="storage-bar">
+      <i class="fa-solid fa-database"></i>
+      <span>12.3 Finder by trendFactory</span>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="ko">KO</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <span><a href="coffee.html">12.3 Finder v2.0</a></span>
+  </footer>
+  <script src="i18n.js"></script>
+  <script src="notice.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "123 파인더",
+  "version": "2.0",
+  "description": "웹페이지에서 원하는 키워드를 실시간으로 검색하고 하이라이트하세요.",
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnJYHyQAh09OLHM8IzR02G8FmLeY7vMVT0SIQsGwmUkV38m75fAcrAhtH9z+UlGu3zP8DsVnxxjiraIQesFOzgpAqmJJLrOoBCgOmVT1aPQ0jvBUdJ8DcBAsjKFGGA7tzwqIpx3kL+4KFQcbo0P0T9QBEMNJJ73OviwCuoB+xDd0v6zsTWzImbI9Dh+O1SxhO+rr6YlcWpTylGqMq1VIbvvu6x/ajXMasuwbn19t9R3DRJ4g0/eocpnFnTl8Yu7bOSwGwp6kQvQ6XXOeNVzd3ZOxlFd7Z4fXcDlNFNDQRm2CsFh5Qw8lm3Z5b0ou/oSwlfeoBirfOE+OAJlXC39o6hwIDAQAB",
+  "permissions": [
+    "storage",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://firestore.googleapis.com/*",
+    "https://identitytoolkit.googleapis.com/*",
+    "https://securetoken.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },  
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["*://*.youtube.com/*", "*://youtube.com/*"],      
+      "js": ["content-script.js"]
+    }
+  ]
+}

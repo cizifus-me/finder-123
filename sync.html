@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>12.3 키워드 파인더 동기화</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .content {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    /* Hero (logged out) */
+    .sync-hero {
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .sync-hero-icon {
+      font-size: 2.5rem;
+      color: var(--primary-light);
+      margin-bottom: 16px;
+    }
+
+    .sync-hero-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      margin-bottom: 8px;
+    }
+
+    .sync-hero-desc {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .google-signin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      color: var(--gray-700);
+      border: 1px solid var(--gray-300);
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .google-signin-btn:hover {
+      border-color: var(--primary-light);
+      box-shadow: 0 2px 8px rgba(108, 99, 255, 0.15);
+    }
+
+    .google-signin-btn i {
+      font-size: 1rem;
+      color: #4285F4;
+    }
+
+    /* User Card */
+    .user-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-avatar i {
+      font-size: 1.2rem;
+      color: var(--gray-400);
+    }
+
+    .user-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .user-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-700);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-email {
+      font-size: 0.7rem;
+      color: var(--gray-400);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Sync Status Card */
+    .sync-status-card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .sync-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sync-status-label {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+    }
+
+    .sync-status-value {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .sync-status-dot.synced { background: var(--success); }
+    .sync-status-dot.pending { background: #f59e0b; }
+    .sync-status-dot.error { background: var(--accent); }
+
+    /* Sync Actions */
+    .sync-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sync-action-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+      background: white;
+      color: var(--gray-700);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sync-action-btn:hover {
+      border-color: var(--primary-light);
+      background: #f5f3ff;
+    }
+
+    .sync-action-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .sync-action-btn i {
+      font-size: 0.85rem;
+    }
+
+    /* Sync Option (toggle row) */
+    .sync-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .sync-option-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sync-option-icon {
+      color: var(--primary-light);
+      font-size: 0.9rem;
+    }
+
+    .sync-option-text {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    .sync-option-desc {
+      font-size: 0.65rem;
+      color: var(--gray-400);
+      margin-top: 2px;
+    }
+
+    /* Logout button */
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+      background: white;
+      color: var(--gray-500);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .logout-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fef2f2;
+    }
+
+    /* Spinner */
+    .sync-spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--gray-200);
+      border-top-color: var(--primary-light);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h3>
+      <span class="dot"></span>
+      12.3 Finder
+    </h3>
+    <div class="header-right">
+      <span class="active-count" data-i18n="sync.headerLabel">Cloud Sync</span>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <div class="sidebar-title" data-i18n="sidebar.menu">Menu</div>
+      <a href="popup.html" class="menu-item">
+        <i class="fa-solid fa-layer-group"></i>
+        <span data-i18n="sidebar.lists">Lists</span>
+      </a>
+      <a href="howtouse.html" class="menu-item">
+        <i class="fa-solid fa-book-open"></i>
+        <span data-i18n="sidebar.guide">Guide</span>
+      </a>
+      <a href="notice.html" class="menu-item">
+        <i class="fa-solid fa-bell"></i>
+        <span data-i18n="sidebar.notice">Notice</span>
+      </a>
+      <div class="menu-divider"></div>
+      <div class="sidebar-title" data-i18n="sidebar.more">More</div>
+      <a href="#" class="menu-item active">
+        <i class="fa-solid fa-cloud"></i>
+        <span data-i18n="sidebar.sync">Sync</span>
+      </a>
+      <a href="coffee.html" class="menu-item">
+        <i class="fa-solid fa-heart"></i>
+        <span data-i18n="sidebar.support">Support</span>
+      </a>
+    </div>
+
+    <div class="content">
+      <div class="page-title" data-i18n="sync.pageTitle">Cloud Sync</div>
+      <div class="page-subtitle" data-i18n="sync.pageSubtitle">Sync your keywords across devices</div>
+
+      <!-- Logged Out View -->
+      <div id="loggedOutView">
+        <div class="sync-hero">
+          <div class="sync-hero-icon">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <div class="sync-hero-title" data-i18n="sync.heroTitle">Sync your data</div>
+          <div class="sync-hero-desc" data-i18n="sync.heroDesc">Sign in with Google to sync your keyword lists across multiple devices.</div>
+          <button id="signInBtn" class="google-signin-btn">
+            <i class="fa-brands fa-google"></i>
+            <span data-i18n="sync.signIn">Sign in with Google</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Logged In View -->
+      <div id="loggedInView" style="display: none;">
+        <!-- User Card -->
+        <div class="user-card">
+          <div class="user-avatar" id="userAvatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="user-info">
+            <div class="user-name" id="userName"></div>
+            <div class="user-email" id="userEmail"></div>
+          </div>
+        </div>
+
+        <!-- Sync Status -->
+        <div class="sync-status-card">
+          <div class="sync-status-row">
+            <span class="sync-status-label" data-i18n="sync.statusLabel">Sync Status</span>
+            <span class="sync-status-value" id="syncStatusValue">
+              <span class="sync-status-dot synced"></span>
+              <span id="syncStatusText">-</span>
+            </span>
+          </div>
+          <div class="sync-status-row" style="margin-top: 8px;">
+            <span class="sync-status-label" data-i18n="sync.lastSync">Last Synced</span>
+            <span class="sync-status-value" id="lastSyncTime">-</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="sync-actions">
+          <button id="uploadBtn" class="sync-action-btn">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span data-i18n="sync.upload">Upload</span>
+          </button>
+          <button id="downloadBtn" class="sync-action-btn">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span data-i18n="sync.download">Download</span>
+          </button>
+        </div>
+
+        <!-- Auto Sync Toggle -->
+        <div class="sync-option">
+          <div class="sync-option-left">
+            <i class="fa-solid fa-arrows-rotate sync-option-icon"></i>
+            <div>
+              <div class="sync-option-text" data-i18n="sync.autoSync">Auto Sync</div>
+              <div class="sync-option-desc" data-i18n="sync.autoSyncDesc">Automatically upload when data changes</div>
+            </div>
+          </div>
+          <div class="toggle-pill">
+            <span class="label" id="autoSyncLabel">OFF</span>
+            <label class="toggle">
+              <input type="checkbox" id="autoSyncToggle">
+              <span class="track"></span>
+              <span class="thumb"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Logout -->
+        <button id="logoutBtn" class="logout-btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span data-i18n="sync.signOut">Sign Out</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="storage-bar">
+      <i class="fa-solid fa-database"></i>
+      <span>12.3 Finder by trendFactory</span>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="ko">KO</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <span><a href="coffee.html">12.3 Finder v2.0</a></span>
+  </footer>
+  <script src="i18n.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="firebase-auth.js"></script>
+  <script src="sync.js"></script>
+  <script src="sync-page.js"></script>
+</body>
+</html>

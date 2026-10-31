@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>12.3 키워드 파인더 후원</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--gray-700);
+      margin-bottom: 20px;
+    }
+
+    .message {
+      color: var(--gray-600);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 500px;
+    }
+
+    .coffee-box {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .coffee-icon {
+      font-size: 2rem;
+      color: #C07640;
+    }
+
+    .price-options {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .price-option {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 24px;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .price-option:hover { border-color: var(--primary-light); background: white; }
+
+    .price-option.selected {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .donate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 24px;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+
+    .donate-btn:hover { background: #2a2a4a; }
+
+    .payment-info {
+      margin-top: 20px;
+      text-align: center;
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h3>
+      <span class="dot"></span>
+      12.3 Finder
+    </h3>
+    <div class="header-right">
+      <span class="active-count" data-i18n="coffee.headerLabel">후원</span>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <div class="sidebar-title" data-i18n="sidebar.menu">메뉴</div>
+      <a href="popup.html" class="menu-item">
+        <i class="fa-solid fa-layer-group"></i>
+        <span data-i18n="sidebar.lists">리스트</span>
+      </a>
+      <a href="howtouse.html" class="menu-item">
+        <i class="fa-solid fa-book-open"></i>
+        <span data-i18n="sidebar.guide">사용법</span>
+      </a>
+      <a href="notice.html" class="menu-item">
+        <i class="fa-solid fa-bell"></i>
+        <span data-i18n="sidebar.notice">공지사항</span>
+      </a>
+      <div class="menu-divider"></div>
+      <div class="sidebar-title" data-i18n="sidebar.more">더 보기</div>
+      <a href="sync.html" class="menu-item">
+        <i class="fa-solid fa-cloud"></i>
+        <span data-i18n="sidebar.sync">동기화</span>
+      </a>
+      <a href="coffee.html" class="menu-item active">
+        <i class="fa-solid fa-heart"></i>
+        <span data-i18n="sidebar.support">후원</span>
+      </a>
+    </div>
+
+    <div class="content">
+      <h1 class="title" data-i18n="coffee.title">감사합니다!</h1>
+      <p class="message" data-i18n="coffee.message">더 나은 기능 개발을 위해 개발자를 후원해주세요.</p>
+      <div class="coffee-box">
+        <i class="fa-solid fa-mug-hot coffee-icon"></i>
+        <div class="price-options">
+          <img src="qr.png">
+        </div>
+      </div>
+      <p class="payment-info"></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="storage-bar">
+      <i class="fa-solid fa-database"></i>
+      <span>12.3 Finder by trendFactory</span>
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="ko">KO</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <span><a href="coffee.html">12.3 Finder v2.0</a></span>
+  </footer>
+  <script src="i18n.js"></script>
+  <script src="coffee.js"></script>
+</body>
+</html>
