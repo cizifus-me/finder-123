@@ -34,6 +34,14 @@
     });
   };
 
+  // footer 버전 표시 (manifest 기준)
+  function applyVersion() {
+    var version = chrome.runtime.getManifest().version;
+    document.querySelectorAll('[data-version]').forEach(function (el) {
+      el.textContent = '12.3 Finder v' + version;
+    });
+  }
+
   // 언어 스위처 초기화 (footer)
   function initLangSwitch() {
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
@@ -68,11 +76,13 @@
           if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', function () {
               applyI18n();
+              applyVersion();
               initLangSwitch();
               resolve();
             });
           } else {
             applyI18n();
+            applyVersion();
             initLangSwitch();
             resolve();
           }

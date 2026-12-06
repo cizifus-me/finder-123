@@ -1,0 +1,17 @@
+rules_version = '2';
+// 123 파인더 동기화: 각 사용자는 자기 문서(users/{uid})와 그 청크(users/{uid}/chunks/*)만 읽고 쓸 수 있다.
+// Firebase 콘솔(또는 `firebase deploy --only firestore:rules`)에 적용할 것.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      match /chunks/{chunkId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

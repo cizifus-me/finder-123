@@ -1,12 +1,13 @@
 {
   "name": "123 파인더",
-  "version": "2.0",
+  "version": "2.2",
   "description": "웹페이지에서 원하는 키워드를 실시간으로 검색하고 하이라이트하세요.",
   "manifest_version": 3,
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnJYHyQAh09OLHM8IzR02G8FmLeY7vMVT0SIQsGwmUkV38m75fAcrAhtH9z+UlGu3zP8DsVnxxjiraIQesFOzgpAqmJJLrOoBCgOmVT1aPQ0jvBUdJ8DcBAsjKFGGA7tzwqIpx3kL+4KFQcbo0P0T9QBEMNJJ73OviwCuoB+xDd0v6zsTWzImbI9Dh+O1SxhO+rr6YlcWpTylGqMq1VIbvvu6x/ajXMasuwbn19t9R3DRJ4g0/eocpnFnTl8Yu7bOSwGwp6kQvQ6XXOeNVzd3ZOxlFd7Z4fXcDlNFNDQRm2CsFh5Qw8lm3Z5b0ou/oSwlfeoBirfOE+OAJlXC39o6hwIDAQAB",
   "permissions": [
     "storage",
-    "identity"
+    "identity",
+    "alarms"
   ],
   "host_permissions": [
     "https://script.google.com/*",
@@ -15,9 +16,12 @@
     "https://identitytoolkit.googleapis.com/*",
     "https://securetoken.googleapis.com/*"
   ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
   "background": {
     "service_worker": "service-worker.js"
-  },  
+  },
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -28,9 +32,35 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "exclude_matches": ["*://*.youtube.com/*", "*://youtube.com/*"],      
-      "js": ["content-script.js"]
+      "matches": [
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "js": [
+        "data-utils.js",
+        "content-script.js"
+      ]
     }
-  ]
+  ],
+  "commands": {
+    "toggle-all": {
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
+      "description": "하이라이트 전체 켜기/끄기"
+    },
+    "next-highlight": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "다음 하이라이트로 이동"
+    },
+    "prev-highlight": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "이전 하이라이트로 이동"
+    }
+  }
 }

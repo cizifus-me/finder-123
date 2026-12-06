@@ -9,7 +9,8 @@ const FirebaseAuth = (() => {
   function _getGoogleAccessToken() {
     return new Promise((resolve, reject) => {
       const redirectUri = chrome.identity.getRedirectURL();
-      const authUrl = `${AUTH_URL}?client_id=${encodeURIComponent(FIREBASE_CONFIG.clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token&scope=${encodeURIComponent(SCOPES)}`;
+      const state = crypto.randomUUID();
+      const authUrl = `${AUTH_URL}?client_id=${encodeURIComponent(FIREBASE_CONFIG.clientId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=token&scope=${encodeURIComponent(SCOPES)}&state=${state}`;
 
       chrome.identity.launchWebAuthFlow(
         { url: authUrl, interactive: true },
@@ -24,6 +25,10 @@ const FirebaseAuth = (() => {
           }
           const url = new URL(responseUrl);
           const params = new URLSearchParams(url.hash.substring(1));
+          if (params.get('state') !== state) {
+            reject(new Error('OAuth state mismatch'));
+            return;
+          }
           const accessToken = params.get('access_token');
           if (!accessToken) {
             reject(new Error('No access token in response'));
@@ -41,7 +46,7 @@ const FirebaseAuth = (() => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        postBody: `access_token=${accessToken}&providerId=google.com`,
+        postBody: `access_token=${encodeURIComponent(accessToken)}&providerId=google.com`,
         requestUri: chrome.identity.getRedirectURL(),
         returnIdpCredential: true,
         returnSecureToken: true
@@ -65,7 +70,10 @@ const FirebaseAuth = (() => {
     });
 
     if (!res.ok) {
-      throw new Error('Token refresh failed');
+      const err = new Error('Token refresh failed');
+      // 400/401/403 = refresh token 무효 (네트워크/서버 오류와 구분)
+      err.authInvalid = res.status === 400 || res.status === 401 || res.status === 403;
+      throw err;
     }
 
     return res.json();
@@ -92,17 +100,13 @@ const FirebaseAuth = (() => {
 
   // 로그아웃
   async function signOut() {
-    const user = await getCurrentUser();
-    if (user) {
-      // cached auth token 제거 시도 (Google OAuth 토큰)
-      try {
-        const redirectUri = chrome.identity.getRedirectURL();
-        await chrome.identity.clearAllCachedAuthTokens();
-      } catch (e) {
-        // ignore
-      }
+    try {
+      await chrome.identity.clearAllCachedAuthTokens();
+    } catch (e) {
+      // ignore
     }
-    await chrome.storage.local.remove(['firebaseUser']);
+    // lastSyncTime은 계정별 기준점이므로 함께 제거 (다른 계정 로그인 시 오판 방지)
+    await chrome.storage.local.remove(['firebaseUser', 'lastSyncTime']);
   }
 
   // 현재 유저 가져오기
@@ -114,28 +118,40 @@ const FirebaseAuth = (() => {
     });
   }
 
-  // 유효한 토큰 반환 (만료 시 자동 갱신)
+  // 유효한 토큰 반환 (만료 시 자동 갱신, 동시 호출 시 갱신 1회로 합침)
+  let _refreshing = null;
+
   async function getValidToken() {
     const user = await getCurrentUser();
     if (!user) return null;
 
-    // 만료 5분 전이면 갱신
+    // 만료 5분 전까지는 기존 토큰 사용
     if (user.expiresAt && Date.now() < user.expiresAt - 5 * 60 * 1000) {
       return user.idToken;
     }
 
-    try {
-      const refreshRes = await _refreshIdToken(user.refreshToken);
-      user.idToken = refreshRes.id_token;
-      user.refreshToken = refreshRes.refresh_token;
-      user.expiresAt = Date.now() + (parseInt(refreshRes.expires_in, 10) || 3600) * 1000;
-      await chrome.storage.local.set({ firebaseUser: user });
-      return user.idToken;
-    } catch (e) {
-      // refresh 실패 시 로그아웃
-      await signOut();
-      return null;
+    if (!_refreshing) {
+      _refreshing = (async () => {
+        try {
+          const refreshRes = await _refreshIdToken(user.refreshToken);
+          const updated = {
+            ...user,
+            idToken: refreshRes.id_token,
+            refreshToken: refreshRes.refresh_token,
+            expiresAt: Date.now() + (parseInt(refreshRes.expires_in, 10) || 3600) * 1000
+          };
+          await chrome.storage.local.set({ firebaseUser: updated });
+          return updated.idToken;
+        } catch (e) {
+          // refresh token이 무효일 때만 로그아웃 (일시적 네트워크 오류로 로그아웃되지 않게)
+          if (e.authInvalid) await signOut();
+          return null;
+        } finally {
+          _refreshing = null;
+        }
+      })();
     }
+    return _refreshing;
   }
 
   // 인증 상태 변화 감지

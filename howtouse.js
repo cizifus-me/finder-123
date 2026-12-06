@@ -28,66 +28,53 @@ document.addEventListener('DOMContentLoaded', async () => {
           '정책','선거','투표','국민의힘','민주당','탄핵','내란',
           '대통령','총선','반란'
         ];
+        // 인물별 역할/태그는 키워드 메모로 보존
         const defaultDataArray = sourceData.categories.map((cat) => {
-          let names = [];
-          if (cat.persons) {
-            names = cat.persons.map((p) => p.name);
-          }
-          if (cat.subcategories) {
-            cat.subcategories.forEach((sub) => {
-              names.push(...sub.persons.map((p) => p.name));
-            });
-          }
-          return {
+          const persons = [...(cat.persons || [])];
+          (cat.subcategories || []).forEach((sub) => persons.push(...(sub.persons || [])));
+          const keywordNotes = {};
+          persons.forEach((p) => {
+            const note = [p.role, (p.tags || []).join(', ')].filter(Boolean).join(' · ');
+            if (p.name && note) keywordNotes[p.name] = note;
+          });
+          return DataUtils.normalizeItem({
             title: cat.name,
             description: cat.description,
             conditionKeywords,
-            listKeywords: names,
+            listKeywords: persons.map((p) => p.name),
+            keywordNotes,
+            matchMode: 'prefix',
             highlightColor: colorMap[cat.color] || '#E61E2B',
             enabled: true
-          };
-        });
+          }).item;
+        }).filter(Boolean);
 
-        chrome.storage.local.get(['keywordDataArray', 'groupData'], (res) => {
-          const existingArr = res.keywordDataArray || [];
-          let groupData = res.groupData || {
-            groups: [],
-            ungroupedIndices: Array.from({ length: existingArr.length }, (_, i) => i)
-          };
-          let addedCount = 0;
-          const addedIndices = [];
+        chrome.storage.local.get(null, (res) => {
+          // 구버전 데이터면 먼저 v2 스키마로 변환
+          const migrated = DataUtils.migrateStorage(res) || {};
+          const existingArr = migrated.keywordDataArray || res.keywordDataArray || [];
+          const groupData = DataUtils.normalizeGroupData(migrated.groupData || res.groupData, existingArr);
 
-          defaultDataArray.forEach((defaultData) => {
-            const isDuplicate = existingArr.some((item) => item.title === defaultData.title);
-            if (!isDuplicate) {
-              defaultData.enabled = true;
-              addedIndices.push(existingArr.length);
-              existingArr.push(defaultData);
-              addedCount++;
-            }
-          });
-
-          if (addedCount === 0) {
+          const existingTitles = new Set(existingArr.map((item) => item.title));
+          const added = defaultDataArray.filter((item) => !existingTitles.has(item.title));
+          if (added.length === 0) {
             alert(t('guide.alertAllDuplicate'));
             return;
           }
+          existingArr.push(...added);
 
           // "12.3 내란" 그룹이 이미 있으면 거기에 추가, 없으면 새로 생성
           let targetGroup = groupData.groups.find((g) => g.name === '12.3 내란');
           if (!targetGroup) {
-            targetGroup = {
-              id: 'g_123_' + Date.now(),
-              name: '12.3 내란',
-              collapsed: false,
-              itemIndices: []
-            };
+            targetGroup = { id: 'g_123_' + Date.now(), name: '12.3 내란', collapsed: false, itemIds: [] };
             groupData.groups.push(targetGroup);
           }
-          targetGroup.itemIndices.push(...addedIndices);
+          targetGroup.itemIds.push(...added.map((item) => item.id));
+          const finalGroupData = DataUtils.normalizeGroupData(groupData, existingArr);
+          finalGroupData.updatedAt = Date.now();
 
-          chrome.storage.local.set({ keywordDataArray: existingArr, groupData }, () => {
-            alert(t('guide.alertAddedToGroup', addedCount));
-            chrome.runtime.sendMessage({ action: 'reloadPopup' });
+          chrome.storage.local.set({ ...migrated, keywordDataArray: existingArr, groupData: finalGroupData }, () => {
+            alert(t('guide.alertAddedToGroup', added.length));
           });
         });
       } catch (error) {

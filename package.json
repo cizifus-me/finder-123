@@ -1,0 +1,15 @@
+{
+  "name": "123-finder",
+  "private": true,
+  "description": "123 파인더 크롬 확장 — 개발용 스크립트 (확장 자체는 빌드 없이 동작)",
+  "scripts": {
+    "test": "node tests/unit.cjs && node tests/sync-test.cjs && node tests/sw-test.cjs && node tests/e2e.mjs",
+    "test:unit": "node tests/unit.cjs && node tests/sync-test.cjs && node tests/sw-test.cjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "setup:browser": "playwright-core install chromium",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

@@ -395,6 +395,10 @@
                   <i class="fa-solid fa-circle-dot"></i>
                   <span><strong data-i18n="guide.conditionMultiLabel">다중 조건:</strong> <span data-i18n="guide.conditionMultiDesc">조건 키워드가 2개 이상일 경우, 최소 2개의 조건 키워드가 페이지에 있을 때 하이라이트가 적용됩니다.</span></span>
                 </li>
+                <li>
+                  <i class="fa-solid fa-circle-dot"></i>
+                  <span><strong data-i18n="guide.conditionModeLabel">규칙 직접 선택:</strong> <span data-i18n="guide.conditionModeDesc">리스트 수정 화면에서 "하나라도 / 모두 / N개 이상" 중 원하는 규칙을 고를 수 있습니다. 기본값 "자동"은 위의 규칙을 따릅니다.</span></span>
+                </li>
               </ul>
             </div>
           </div>
@@ -426,6 +430,67 @@
               <li data-i18n="guide.conditionTip2">• 조건 키워드를 적절히 활용하면 원하는 문맥에서만 키워드를 하이라이트할 수 있습니다.</li>
               <li data-i18n="guide.conditionTip3">• 조건 키워드는 대소문자를 구분합니다.</li>
             </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 고급 기능 섹션 -->
+      <div class="manual-section" id="advanced">
+        <h2 class="section-title">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span data-i18n="guide.advTitle">고급 기능</span>
+        </h2>
+        <div class="section-content">
+          <div class="feature-box">
+            <h3 class="feature-title" data-i18n="guide.advMatchTitle">찾기 방식</h3>
+            <div class="feature-content">
+              <ul class="feature-list">
+                <li>
+                  <i class="fa-solid fa-circle-dot"></i>
+                  <span><strong data-i18n="guide.advMatchPartialLabel">부분 일치:</strong> <span data-i18n="guide.advMatchPartialDesc">단어 안에 포함돼 있어도 찾습니다. (기본값)</span></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-dot"></i>
+                  <span><strong data-i18n="guide.advMatchWordLabel">단어 단위:</strong> <span data-i18n="guide.advMatchWordDesc">앞뒤가 다른 글자와 붙어 있지 않은 경우만 찾습니다. 예: "AI"가 "said" 안에서는 잡히지 않습니다.</span></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-circle-dot"></i>
+                  <span><strong data-i18n="guide.advMatchPrefixLabel">앞부분 일치:</strong> <span data-i18n="guide.advMatchPrefixDesc">단어의 시작 부분만 확인합니다. "한덕수가", "한덕수는"처럼 조사가 붙는 한국어에 알맞습니다.</span></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature-box">
+            <h3 class="feature-title" data-i18n="guide.advMoreTitle">더 편하게 쓰기</h3>
+            <div class="feature-content">
+              <ul class="feature-list">
+                <li>
+                  <i class="fa-solid fa-note-sticky"></i>
+                  <span><strong data-i18n="guide.advNotesLabel">키워드 메모:</strong> <span data-i18n="guide.advNotesDesc">리스트 수정 화면에서 "키워드 | 메모" 형식으로 한 줄씩 적으면, 하이라이트에 마우스를 올렸을 때 메모가 함께 표시됩니다.</span></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-globe"></i>
+                  <span><strong data-i18n="guide.advSitesLabel">사이트 설정:</strong> <span data-i18n="guide.advSitesDesc">리스트마다 적용할 사이트를 지정할 수 있고, 팝업의 "이 사이트에서 끄기"로 특정 사이트 전체를 제외할 수 있습니다.</span></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-list-check"></i>
+                  <span><strong data-i18n="guide.advPanelLabel">현재 페이지 결과:</strong> <span data-i18n="guide.advPanelDesc">확장 아이콘의 숫자는 현재 탭에서 찾은 개수입니다. 팝업 상단에서 키워드별 개수를 보고, 누르면 해당 위치로 이동합니다.</span></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-keyboard"></i>
+                  <span><strong data-i18n="guide.advShortcutLabel">단축키:</strong> <span data-i18n="guide.advShortcutDesc">Alt+Shift+H 전체 켜기/끄기, Alt+Shift+N / Alt+Shift+P 다음/이전 하이라이트로 이동. chrome://extensions/shortcuts 에서 바꿀 수 있습니다.</span></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-rss"></i>
+                  <span><strong data-i18n="guide.advSubscribeLabel">URL 구독:</strong> <span data-i18n="guide.advSubscribeDesc">리스트 JSON 파일의 https 주소를 구독하면 6시간마다 자동으로 갱신됩니다. 켜기/끄기 상태, 색상, 그룹은 그대로 유지됩니다.</span></span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-layer-group"></i>
+                  <span><strong data-i18n="guide.advFramesLabel">넓어진 검색 범위:</strong> <span data-i18n="guide.advFramesDesc">iframe 안의 내용과 Shadow DOM을 쓰는 사이트의 글도 찾습니다. 입력창과 편집 중인 글은 건드리지 않습니다.</span></span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -506,6 +571,10 @@
               <li><strong>conditionKeywords</strong>: <span data-i18n="guide.fieldCondition">조건 키워드 배열 (특정 상황에서만 하이라이트 적용)</span></li>
               <li><strong>listKeywords</strong>: <span data-i18n="guide.fieldKeywords">하이라이트할 키워드 배열 (500개 이하)</span></li>
               <li><strong>highlightColor</strong>: <span data-i18n="guide.fieldColor">하이라이트 색상 (HEX 코드)</span></li>
+              <li><strong>matchMode</strong>: <span data-i18n="guide.fieldMatchMode">찾기 방식: "partial"(부분 일치), "word"(단어 단위), "prefix"(앞부분 일치) — 선택</span></li>
+              <li><strong>conditionMode / conditionMin</strong>: <span data-i18n="guide.fieldConditionMode">조건 규칙: "auto", "any", "all", "min"(conditionMin개 이상) — 선택</span></li>
+              <li><strong>keywordNotes</strong>: <span data-i18n="guide.fieldNotes">키워드별 메모 객체. 예: {"클라우드": "인터넷 기반 컴퓨팅"} — 선택</span></li>
+              <li><strong>sites</strong>: <span data-i18n="guide.fieldSites">적용할 사이트 배열. 예: ["naver.com"] (비우면 모든 사이트) — 선택</span></li>
             </ul>
           </div>
 
@@ -571,9 +640,10 @@
       <button class="lang-btn" data-lang="ko">KO</button>
       <button class="lang-btn" data-lang="en">EN</button>
     </div>
-    <span><a href="coffee.html">12.3 Finder v2.0</a></span>
+    <span><a href="coffee.html" data-version>12.3 Finder</a></span>
   </footer>
   <script src="i18n.js"></script>
+  <script src="data-utils.js"></script>
   <script src="howtouse.js"></script>
 </body>
 </html>

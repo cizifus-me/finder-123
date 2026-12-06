@@ -4,6 +4,43 @@
 // ================================
 const NOTICE_API_URL = 'https://script.google.com/macros/s/AKfycby-0V1dHsjvzpbqoUPbihbmH_Jn_1NxCqHsbhNucGfnBk9jXJIf4JCnUxtSW5PtfuNcrg/exec';
 
+// 원격 공지 HTML 정화: 허용 태그만 남기고 속성 제거 (링크는 http/https만)
+const NOTICE_ALLOWED_TAGS = new Set([
+  'P', 'BR', 'B', 'STRONG', 'I', 'EM', 'U', 'S', 'UL', 'OL', 'LI', 'A',
+  'SPAN', 'DIV', 'H1', 'H2', 'H3', 'H4', 'BLOCKQUOTE', 'HR', 'CODE', 'PRE'
+]);
+
+function sanitizeNoticeHtml(html) {
+  const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+  const clean = (node) => {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) return;
+      if (child.nodeType !== Node.ELEMENT_NODE || !NOTICE_ALLOWED_TAGS.has(child.tagName)) {
+        // 허용되지 않은 요소: SCRIPT/STYLE 등은 통째로 제거, 나머지는 텍스트만 유지
+        if (child.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'TEMPLATE'].includes(child.tagName)) {
+          clean(child);
+          child.replaceWith(...child.childNodes);
+        } else {
+          child.remove();
+        }
+        return;
+      }
+      const href = child.tagName === 'A' ? child.getAttribute('href') : null;
+      [...child.attributes].forEach((attr) => child.removeAttribute(attr.name));
+      if (href && /^https?:\/\//i.test(href.trim())) {
+        child.setAttribute('href', href.trim());
+        child.setAttribute('target', '_blank');
+        child.setAttribute('rel', 'noopener noreferrer');
+      }
+      clean(child);
+    });
+  };
+  clean(doc.body);
+  const frag = document.createDocumentFragment();
+  frag.append(...doc.body.childNodes);
+  return frag;
+}
+
 async function fetchNotices() {
   const noticeList = document.getElementById('noticeList');
 
@@ -15,20 +52,28 @@ async function fetchNotices() {
   } catch (error) {
     console.error('공지사항 업데이트 중 오류:', error);
     if (!noticeList.querySelector('.error')) {
-      noticeList.innerHTML = '<div class="error">' + t('notice.error') + '</div>';
+      showNoticeMessage(t('notice.error'));
     }
   }
+}
+
+function showNoticeMessage(message) {
+  const noticeList = document.getElementById('noticeList');
+  const el = document.createElement('div');
+  el.className = 'error';
+  el.textContent = message;
+  noticeList.replaceChildren(el);
 }
 
 function updateNoticeList(posts) {
   const noticeList = document.getElementById('noticeList');
 
   if (!posts || posts.length === 0) {
-    noticeList.innerHTML = '<div class="error">' + t('notice.empty') + '</div>';
+    showNoticeMessage(t('notice.empty'));
     return;
   }
 
-  noticeList.innerHTML = '';
+  noticeList.textContent = '';
 
   posts.forEach((post) => {
     if (post.status !== 'public') return;
@@ -48,7 +93,7 @@ function updateNoticeList(posts) {
     titleDiv.className = 'notice-title';
     const titleIcon = document.createElement('i');
     titleIcon.className = 'fa-solid fa-circle-info';
-    const titleText = document.createTextNode(' ' + post.title);
+    const titleText = document.createTextNode(' ' + String(post.title ?? ''));
     titleDiv.appendChild(titleIcon);
     titleDiv.appendChild(titleText);
 
@@ -69,7 +114,7 @@ function updateNoticeList(posts) {
     // 콘텐츠
     const content = document.createElement('div');
     content.className = 'notice-content';
-    content.innerHTML = post.content;
+    content.appendChild(sanitizeNoticeHtml(post.content));
 
     // 클릭 토글
     header.addEventListener('click', () => {

@@ -32,6 +32,7 @@
     }
 
     #editForm input[type="text"],
+    #editForm input[type="number"],
     #editForm textarea,
     #editForm select {
       width: 100%;
@@ -44,6 +45,7 @@
     }
 
     #editForm input[type="text"]:focus,
+    #editForm input[type="number"]:focus,
     #editForm textarea:focus,
     #editForm select:focus {
       outline: none;
@@ -183,6 +185,14 @@
     </h3>
     <div class="header-right">
       <span class="active-count" id="activeCount"></span>
+      <label class="global-switch" data-i18n-title="header.globalTitle" title="모든 하이라이트 켜기/끄기">
+        <span class="global-switch-label" data-i18n="header.global">전체</span>
+        <span class="toggle sm">
+          <input type="checkbox" id="globalToggle" checked>
+          <span class="track"></span>
+          <span class="thumb"></span>
+        </span>
+      </label>
     </div>
   </header>
 
@@ -216,6 +226,43 @@
 
     <!-- Content -->
     <div class="content">
+      <!-- 현재 페이지 패널 -->
+      <section id="pagePanel" class="page-panel">
+        <div class="page-panel-head">
+          <i class="fa-solid fa-globe page-panel-icon"></i>
+          <span id="pageHost" class="page-host" data-i18n="panel.title">현재 페이지</span>
+          <span id="pageTotal" class="page-total" hidden></span>
+          <div id="pageNav" class="page-nav" hidden>
+            <span id="pageJumpInfo" class="page-jump-info"></span>
+            <button id="jumpPrevBtn" class="mini-btn" data-i18n-title="panel.prev" title="이전 하이라이트">
+              <i class="fa-solid fa-chevron-up"></i>
+            </button>
+            <button id="jumpNextBtn" class="mini-btn" data-i18n-title="panel.next" title="다음 하이라이트">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+        </div>
+        <div id="pageStatus" class="page-status" data-i18n="panel.loading">불러오는 중...</div>
+        <div id="pageLists" class="page-lists"></div>
+        <div class="page-panel-foot">
+          <label id="siteOffWrap" class="site-off" hidden>
+            <span class="toggle sm danger">
+              <input type="checkbox" id="siteOffToggle">
+              <span class="track"></span>
+              <span class="thumb"></span>
+            </span>
+            <span data-i18n="panel.siteOff">이 사이트에서 끄기</span>
+          </label>
+          <div class="shortcut-hint">
+            <i class="fa-regular fa-keyboard"></i>
+            <span data-i18n="panel.shortcutHint">Alt+Shift+H 전체 켜기/끄기 · Alt+Shift+N/P 다음/이전</span>
+            <button id="shortcutLink" class="link-btn" type="button" data-i18n-title="panel.shortcutTitle" title="chrome://extensions/shortcuts 에서 변경">
+              <span data-i18n="panel.shortcutChange">변경</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <div class="page-title" data-i18n="page.title">Keyword Lists</div>
       <div class="page-subtitle" data-i18n="page.subtitle">Manage your highlight keyword groups</div>
 
@@ -236,6 +283,12 @@
         <button id="restoreBtn" class="action-btn outline">
           <i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="btn.restore">Restore</span>
         </button>
+        <button id="subscribeBtn" class="action-btn outline">
+          <i class="fa-solid fa-rss"></i> <span data-i18n="btn.subscribe">URL 구독</span>
+        </button>
+        <button id="refreshSubsBtn" class="action-btn outline" hidden>
+          <i class="fa-solid fa-rotate"></i> <span data-i18n="btn.refreshSubs">구독 갱신</span>
+        </button>
       </div>
 
       <!-- Hidden file inputs -->
@@ -246,6 +299,18 @@
 
       <div id="editForm">
         <h4 data-i18n="edit.heading">리스트 수정</h4>
+        <div id="subNotice" class="sub-notice" hidden>
+          <div class="sub-notice-text">
+            <i class="fa-solid fa-rss"></i>
+            <span data-i18n="edit.subNotice">구독 리스트입니다. 구독을 갱신하면 키워드·조건 내용이 원본으로 덮어써집니다. (켜기/끄기 상태, 색상, 그룹은 유지)</span>
+          </div>
+          <div class="sub-notice-row">
+            <span id="subNoticeUrl" class="sub-notice-url"></span>
+            <button id="unsubscribeBtn" class="link-btn danger" type="button">
+              <span data-i18n="edit.unsubscribe">구독 해제</span>
+            </button>
+          </div>
+        </div>
         <label data-i18n="edit.labelTitle">제목</label>
         <input type="text" id="editTitle" />
 
@@ -255,15 +320,43 @@
         <label data-i18n="edit.labelKeywords">찾을 키워드</label>
         <textarea id="editList" data-i18n-placeholder="edit.placeholderKeywords" placeholder="키워드가 여러개일 경우 콤마로 구분"></textarea>
 
+        <label for="editMatchMode" data-i18n="edit.labelMatchMode">일치 방식</label>
+        <select id="editMatchMode">
+          <option value="partial" data-i18n="edit.matchPartial">부분 일치</option>
+          <option value="word" data-i18n="edit.matchWord">단어 일치</option>
+          <option value="prefix" data-i18n="edit.matchPrefix">앞부분 일치</option>
+        </select>
+
+        <label for="editNotes" data-i18n="edit.labelNotes">키워드 메모</label>
+        <textarea id="editNotes" rows="3" data-i18n-placeholder="edit.placeholderNotes" placeholder="한 줄에 하나씩: 키워드 | 메모"></textarea>
+
         <div class="label-container">
           <label data-i18n="edit.labelCondition">조건 키워드</label>
-          <i class="fa-solid fa-circle-info info-icon"
+          <i id="conditionInfoIcon" class="fa-solid fa-circle-info info-icon"
              style="cursor: pointer; margin-left: 4px;"
              data-i18n-title="edit.conditionInfo"
-             title="조건 키워드 사용법 보기"
-             onclick="window.location.href='howtouse.html#condition-keywords'"></i>
+             title="조건 키워드 사용법 보기"></i>
         </div>
         <textarea id="editCondition" data-i18n-placeholder="edit.placeholderCondition" placeholder="공백일 경우 조건을 체크하지 않습니다."></textarea>
+
+        <div class="form-row">
+          <div class="form-col">
+            <label for="editConditionMode" data-i18n="edit.labelConditionMode">조건 규칙</label>
+            <select id="editConditionMode">
+              <option value="auto" data-i18n="edit.condAuto">자동 (1개면 포함, 2개 이상이면 2개 이상)</option>
+              <option value="any" data-i18n="edit.condAny">하나라도 포함</option>
+              <option value="all" data-i18n="edit.condAll">모두 포함</option>
+              <option value="min" data-i18n="edit.condMin">지정한 개수 이상 포함</option>
+            </select>
+          </div>
+          <div id="conditionMinWrap" class="form-col narrow" hidden>
+            <label for="editConditionMin" data-i18n="edit.labelConditionMin">최소 개수</label>
+            <input type="number" id="editConditionMin" min="1" max="500" step="1" value="1" />
+          </div>
+        </div>
+
+        <label for="editSites" data-i18n="edit.labelSites">적용 사이트</label>
+        <input type="text" id="editSites" data-i18n-placeholder="edit.placeholderSites" placeholder="예: news.naver.com, daum.net (비우면 모든 사이트)" />
 
         <label data-i18n="edit.labelColor">하이라이트 컬러</label>
         <div class="color-chips">
@@ -328,12 +421,11 @@
       <button class="lang-btn" data-lang="ko">KO</button>
       <button class="lang-btn" data-lang="en">EN</button>
     </div>
-    <span><a href="coffee.html">12.3 Finder v2.0</a></span>
+    <span><a href="coffee.html" id="footerVersion">12.3 Finder</a></span>
   </footer>
   <script src="i18n.js"></script>
-  <script src="firebase-config.js"></script>
-  <script src="firebase-auth.js"></script>
-  <script src="sync.js"></script>
+  <script src="data-utils.js"></script>
+  <script src="ui-utils.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
