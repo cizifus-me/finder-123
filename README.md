@@ -1,5 +1,7 @@
 # 123 파인더 (123 Finder)
 
+**한국어** | [English](README.en.md)
+
 웹페이지에서 원하는 키워드를 실시간으로 찾아 하이라이트하는 크롬 확장 프로그램입니다.
 
 [Chrome 웹 스토어에서 설치](https://chromewebstore.google.com/detail/bgclnjlccmldhhkjjkjgejppgdemcjdp)
