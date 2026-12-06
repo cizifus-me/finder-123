@@ -201,7 +201,7 @@ await store({
 });
 const pop = await ctx.newPage();
 pop.on('pageerror', (e) => errors.push('popup: ' + e.message));
-await pop.goto(`chrome-extension://${extId}/popup.html`);
+await pop.goto(`chrome-extension://${extId}/pages/popup.html`);
 await pop.waitForTimeout(1500);
 const mig = await read(['schemaVersion', 'keywordDataArray', 'groupData']);
 const l2 = mig.keywordDataArray?.find((x) => x.title === 'L2');
@@ -244,9 +244,11 @@ const st = await pop.evaluate(() => chrome.runtime.sendMessage({ action: 'kfGetS
 check('동기화 상태 조회 (미로그인)', st?.status === 'not_logged_in', JSON.stringify(st));
 
 // ── 7. 다른 페이지 로드 ──────────────────────────────────
-for (const p of ['sync.html', 'howtouse.html', 'notice.html', 'coffee.html']) {
+for (const p of ['pages/sync.html', 'pages/howtouse.html', 'pages/notice.html', 'pages/coffee.html']) {
   const pg = await ctx.newPage();
   pg.on('pageerror', (e) => errors.push(p + ': ' + e.message));
+  pg.on('requestfailed', (r) => { if (r.url().startsWith('chrome-extension://')) errors.push(p + ': 로드 실패 ' + r.url()); });
+  pg.on('response', (r) => { if (r.url().startsWith('chrome-extension://') && r.status() >= 400) errors.push(p + ': ' + r.status() + ' ' + r.url()); });
   await pg.goto(`chrome-extension://${extId}/${p}`);
   await pg.waitForTimeout(800);
   const untranslated = await pg.evaluate(() => [...document.querySelectorAll('[data-i18n]')]
@@ -257,6 +259,15 @@ for (const p of ['sync.html', 'howtouse.html', 'notice.html', 'coffee.html']) {
   check(`${p} footer 버전 (v${ver})`, footer.endsWith('v' + ver), footer);
   await pg.close();
 }
+
+// ── 8. 코드에서 fetch/다운로드로 쓰는 리소스 경로 확인 ─────────
+const assetPage = await ctx.newPage();
+await assetPage.goto(`chrome-extension://${extId}/pages/howtouse.html`);
+for (const a of ['/assets/123-data.json', '/assets/123-finder-sample.json', '/assets/qr.png', '/icons/icon-128.png', '/lang/ko.json', '/lang/en.json']) {
+  const ok = await assetPage.evaluate((u) => fetch(u).then((r) => r.ok).catch(() => false), a);
+  check(`리소스 ${a}`, ok);
+}
+await assetPage.close();
 
 check('JS 에러 없음', errors.length === 0, errors.join(' | '));
 

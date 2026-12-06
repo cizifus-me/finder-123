@@ -62,7 +62,7 @@
       var lang = res.lang || 'ko';
       window.currentLang = lang;
 
-      fetch('lang/' + lang + '.json')
+      fetch('/lang/' + lang + '.json')
         .then(function (r) { return r.json(); })
         .then(function (data) {
           _translations = data;

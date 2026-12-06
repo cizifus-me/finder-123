@@ -1,4 +1,4 @@
-const D = require('../data-utils.js');
+const D = require('../shared/data-utils.js');
 const assert = require('assert');
 // legacy migration: bad item in middle shifts indices
 const legacy = { keywordDataArray: [{title:'A',listKeywords:['a']},{bad:1},{title:'C',listKeywords:['c'],conditionKeywords:[]}], groupData: {groups:[{id:'g1',name:'G',itemIndices:[2]}], ungroupedIndices:[0,1]} };

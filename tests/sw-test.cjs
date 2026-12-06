@@ -72,9 +72,6 @@ const chrome = {
 };
 
 async function fakeFetch(url) {
-  if (url === 'chrome-extension://EXT/data.json') {
-    return { ok: true, json: async () => JSON.parse(fs.readFileSync(`${REPO}/data.json`, 'utf8')) };
-  }
   if (!(url in remoteFiles)) throw new TypeError('Failed to fetch');
   const body = remoteFiles[url];
   return {
@@ -90,13 +87,14 @@ const ctx = vm.createContext({
   crypto: require('crypto').webcrypto, fetch: fakeFetch
 });
 ctx.importScripts = (...files) => files.forEach((f) => {
-  const name = { 'data-utils.js': 'DataUtils', 'firebase-config.js': 'FIREBASE_CONFIG', 'firebase-auth.js': 'FirebaseAuth', 'sync.js': 'Sync' }[f];
-  vm.runInContext(fs.readFileSync(`${REPO}/${f}`, 'utf8') + `\n;this.${name} = ${name};`, ctx);
+  const name = { '/shared/data-utils.js': 'DataUtils', '/shared/firebase-config.js': 'FIREBASE_CONFIG', '/shared/firebase-auth.js': 'FirebaseAuth', '/background/sync.js': 'Sync' }[f];
+  if (!name) throw new Error('unexpected importScripts path: ' + f);
+  vm.runInContext(fs.readFileSync(`${REPO}${f}`, 'utf8') + `\n;this.${name} = ${name};`, ctx);
 });
-vm.runInContext(fs.readFileSync(`${REPO}/service-worker.js`, 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(`${REPO}/background/service-worker.js`, 'utf8'), ctx);
 
 const tick = (ms = 20) => new Promise((r) => setTimeout(r, ms));
-const PAGE = { id: 'EXT', url: 'chrome-extension://EXT/popup.html' };
+const PAGE = { id: 'EXT', url: 'chrome-extension://EXT/pages/popup.html' };
 function send(msg, sender = PAGE) {
   return new Promise((resolve) => {
     let done = false;

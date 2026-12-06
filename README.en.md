@@ -58,26 +58,29 @@ Before a release, bump `version` in `manifest.json` above the version currently 
 
 ## Structure
 
-| File | Role |
-|---|---|
-| `manifest.json` | Extension manifest (Manifest V3) |
-| `content-script.js` | Page highlighting, result navigation, note bubbles |
-| `service-worker.js` | Migration, badge, shortcuts, subscription refresh, sync scheduling |
-| `data-utils.js` | Data schema v2, normalization, migration, merging |
-| `popup.html/js` | List editing, current page panel, settings |
-| `sync.js`, `sync.html`, `sync-page.js`, `firebase-auth.js` | Firestore cloud sync |
-| `firestore.rules` | Firestore security rules (deploy in the Firebase console) |
-| `i18n.js`, `lang/` | Localized strings |
-| `howtouse.html`, `notice.html`, `coffee.html` | Info pages |
-| `tests/` | Tests |
-| `scripts/package.mjs` | Builds the release zip |
+```
+manifest.json
+background/   service-worker.js (migration, badge, shortcuts, subscriptions, sync scheduling), sync.js (Firestore sync)
+content/      content-script.js (page highlighting, result navigation, note bubbles)
+shared/       data-utils.js (schema v2, merging), i18n.js, ui-utils.js, firebase-auth.js, firebase-config.js
+pages/        popup, sync, howtouse, notice, coffee pages (HTML + JS) and common.css
+lang/         ko.json, en.json
+icons/        extension icons
+assets/       sample data, QR image
+tests/        unit, sync, service worker and E2E tests
+scripts/      package.mjs (builds the release zip)
+docs/         notice-api-sample.json (example notice API response)
+firestore.rules  Firestore security rules (deploy in the Firebase console)
+```
+
+The release zip contains only `manifest.json` and `background/ content/ shared/ pages/ lang/ icons/ assets/`.
 
 ## Cloud sync
 
 - Data is stored in Firestore as chunked documents at `users/{uid}/chunks/c{n}`.
 - Devices are merged per item, using each item's last-modified time.
 - `firestore.rules` lets each user read and write only their own documents.
-- The API key and OAuth client ID in `firebase-config.js` are public client values; access control is enforced by the security rules.
+- The API key and OAuth client ID in `shared/firebase-config.js` are public client values; access control is enforced by the security rules.
 
 ## Permissions
 

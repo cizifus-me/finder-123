@@ -58,26 +58,29 @@ npm run package         # dist/123-finder-<버전>.zip 생성
 
 ## 구조
 
-| 파일 | 역할 |
-|---|---|
-| `manifest.json` | 확장 설정 (Manifest V3) |
-| `content-script.js` | 페이지 하이라이트, 결과 이동, 메모 말풍선 |
-| `service-worker.js` | 마이그레이션, 배지, 단축키, 구독 갱신, 동기화 예약 |
-| `data-utils.js` | 데이터 스키마 v2, 정규화, 마이그레이션, 병합 |
-| `popup.html/js` | 리스트 편집, 현재 페이지 패널, 설정 |
-| `sync.js`, `sync.html`, `sync-page.js`, `firebase-auth.js` | Firestore 클라우드 동기화 |
-| `firestore.rules` | Firestore 보안 규칙 (Firebase 콘솔에 배포) |
-| `i18n.js`, `lang/` | 다국어 문자열 |
-| `howtouse.html`, `notice.html`, `coffee.html` | 안내 페이지 |
-| `tests/` | 테스트 |
-| `scripts/package.mjs` | 배포용 zip 생성 |
+```
+manifest.json
+background/   service-worker.js (마이그레이션·배지·단축키·구독·동기화 예약), sync.js (Firestore 동기화)
+content/      content-script.js (페이지 하이라이트, 결과 이동, 메모 말풍선)
+shared/       data-utils.js (스키마 v2·병합), i18n.js, ui-utils.js, firebase-auth.js, firebase-config.js
+pages/        popup, sync, howtouse, notice, coffee 페이지 (HTML + JS) 와 common.css
+lang/         ko.json, en.json
+icons/        확장 아이콘
+assets/       예제 데이터, QR 이미지
+tests/        단위·동기화·서비스워커·E2E 테스트
+scripts/      package.mjs (배포 zip 생성)
+docs/         notice-api-sample.json (공지 API 응답 예시)
+firestore.rules  Firestore 보안 규칙 (Firebase 콘솔에 배포)
+```
+
+배포 zip에는 `manifest.json`과 `background/ content/ shared/ pages/ lang/ icons/ assets/`만 들어갑니다.
 
 ## 클라우드 동기화
 
 - 데이터는 Firestore의 `users/{uid}/chunks/c{n}` 문서에 나누어 저장합니다.
 - 기기 간에는 항목별 수정 시각을 기준으로 병합합니다.
 - `firestore.rules`는 본인 문서만 읽고 쓸 수 있게 제한합니다.
-- `firebase-config.js`의 API 키와 OAuth 클라이언트 ID는 클라이언트에 공개되는 값이고, 접근 제어는 보안 규칙이 담당합니다.
+- `shared/firebase-config.js`의 API 키와 OAuth 클라이언트 ID는 클라이언트에 공개되는 값이고, 접근 제어는 보안 규칙이 담당합니다.
 
 ## 권한
 

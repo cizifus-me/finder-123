@@ -1,4 +1,4 @@
-importScripts('data-utils.js', 'firebase-config.js', 'firebase-auth.js', 'sync.js');
+importScripts('/shared/data-utils.js', '/shared/firebase-config.js', '/shared/firebase-auth.js', '/background/sync.js');
 
 const AUTO_SYNC_DELAY = 3000;
 const SYNC_ALARM = 'kf-sync';

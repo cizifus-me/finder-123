@@ -89,9 +89,9 @@ function makeDevice(fsDb, initial = {}, user = { uid: 'U1' }) {
     chrome, FirebaseAuth, fetch: fsDb.fetchImpl, console, setTimeout, clearTimeout, AbortController,
     TextEncoder, crypto: require('crypto').webcrypto, URL
   });
-  vm.runInContext(fs.readFileSync(`${REPO}/data-utils.js`, 'utf8') + '\n;this.DataUtils = DataUtils;', ctx);
-  vm.runInContext(fs.readFileSync(`${REPO}/firebase-config.js`, 'utf8') + '\n;this.FIREBASE_CONFIG = FIREBASE_CONFIG;', ctx);
-  vm.runInContext(fs.readFileSync(`${REPO}/sync.js`, 'utf8') + '\n;this.Sync = Sync;', ctx);
+  vm.runInContext(fs.readFileSync(`${REPO}/shared/data-utils.js`, 'utf8') + '\n;this.DataUtils = DataUtils;', ctx);
+  vm.runInContext(fs.readFileSync(`${REPO}/shared/firebase-config.js`, 'utf8') + '\n;this.FIREBASE_CONFIG = FIREBASE_CONFIG;', ctx);
+  vm.runInContext(fs.readFileSync(`${REPO}/background/sync.js`, 'utf8') + '\n;this.Sync = Sync;', ctx);
   return { store, changesLog, Sync: ctx.Sync, DU: ctx.DataUtils };
 }
 

@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           return;
         }
 
-        const response = await fetch('123-data.json');
+        const response = await fetch('/assets/123-data.json');
         const sourceData = await response.json();
         const colorMap = {
           red: '#E61E2B', orange: '#FF9F1C', yellow: '#FCC419',
