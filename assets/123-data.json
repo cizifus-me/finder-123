@@ -1,6 +1,8 @@
 {
   "title": "12.3 내란 관여 인물 정리",
   "description": "2024년 12월 3일 비상계엄 선포와 관련하여 수사 및 재판 대상이 된 인물들의 분류",
+  "asOf": "2026-12-06",
+  "note": "status/stage는 2026-12-06 기준 언론 보도를 정리한 것으로, 확인되지 않은 인물은 비워 둠. 1심·2심 판결은 확정 전까지 무죄 추정이 적용됨.",
   "categories": [
     {
       "id": 1,
@@ -11,7 +13,11 @@
         {
           "name": "윤석열",
           "role": "前 대한민국 대통령 (제20대)",
-          "tags": ["정부수반"]
+          "tags": ["정부수반"],
+          "stage": "1심 선고",
+          "status": "내란 1심 무기징역(2026.2.19)→2심 선고 2027.1.26 예정. 체포방해 징역7년 확정",
+          "asOf": "2026-12-03",
+          "sources": ["https://newstapa.org/article/a8Ow4", "https://www.fnnews.com/news/202607091537254490", "https://www.hankyung.com/article/2026120405101"]
         }
       ]
     },
@@ -24,54 +30,274 @@
         {
           "name": "정부 고위직",
           "persons": [
-            { "name": "한덕수", "role": "前 국무총리", "tags": ["행정부"] },
-            { "name": "김용현", "role": "前 국방부장관", "tags": ["행정부", "국방"] },
-            { "name": "박성재", "role": "前 법무부장관", "tags": ["행정부"] },
-            { "name": "이상민", "role": "前 행정안전부장관", "tags": ["행정부"] },
-            { "name": "추경호", "role": "前 국민의힘 원내대표", "tags": ["정치인"] }
+            {
+              "name": "한덕수",
+              "role": "前 국무총리",
+              "tags": ["행정부"],
+              "stage": "2심 선고",
+              "status": "1심 징역23년(26.1.21)→2심 15년(26.5.7)→대법 일부 파기환송(11.19), 환송심 중",
+              "asOf": "2026-12-03",
+              "sources": ["https://newstapa.org/article/a8Ow4", "https://www.newsis.com/view/NISX20260121_0003485251", "https://www.koreatimes.com/article/11632146"]
+            },
+            {
+              "name": "김용현",
+              "role": "前 국방부장관",
+              "tags": ["행정부", "국방"],
+              "stage": "1심 선고",
+              "status": "내란 1심 징역30년(26.2.19)→2심 선고 2027.1.26 예정. 무인기 2심 23년(12.4)",
+              "asOf": "2026-12-04",
+              "sources": ["https://newstapa.org/article/a8Ow4", "https://www.hankyung.com/article/2026120405101"]
+            },
+            {
+              "name": "박성재",
+              "role": "前 법무부장관",
+              "tags": ["행정부"],
+              "stage": "상고심 진행",
+              "status": "1심 징역25년 → 2심 징역9년(2026.10.21), 쌍방 상고",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.khan.co.kr/article/202610212107015/", "https://newstapa.org/article/a8Ow4"]
+            },
+            {
+              "name": "이상민",
+              "role": "前 행정안전부장관",
+              "tags": ["행정부"],
+              "stage": "상고심 진행",
+              "status": "1심 징역7년 → 2심 징역9년(2026.5.12) → 대법 전원합의체 회부(8.5)",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.khan.co.kr/article/202605121751001", "https://newstapa.org/article/a8Ow4"]
+            },
+            {
+              "name": "추경호",
+              "role": "대구시장 (前 국민의힘 원내대표)",
+              "tags": ["정치인"],
+              "stage": "무죄",
+              "status": "1심 무죄(2026.11.18), 특검 항소(11.24)",
+              "asOf": "2026-11-25",
+              "sources": ["https://www.hankookilbo.com/news/article/A2026111813530005715", "https://news.tf.co.kr/read/life/2393328.htm"]
+            }
           ]
         },
         {
           "name": "군 지휘부",
           "persons": [
-            { "name": "박안수", "role": "前 육군참모총장 / 계엄사령관", "tags": ["군인"] },
-            { "name": "여인형", "role": "前 국군방첩사령관", "tags": ["군인"] },
-            { "name": "이진우", "role": "前 수도방위사령관", "tags": ["군인"] },
-            { "name": "곽종근", "role": "前 육군특수전사령관", "tags": ["군인"] }
+            {
+              "name": "박안수",
+              "role": "前 육군참모총장 / 계엄사령관",
+              "tags": ["군인"],
+              "stage": "1심 선고",
+              "status": "1심 징역10년(2026.9.21), 항소심 진행 중",
+              "asOf": "2026-12-03",
+              "sources": ["https://m.inews24.com/v/2008018", "https://news1.kr/society/court-prosecution/6375322"]
+            },
+            {
+              "name": "여인형",
+              "role": "前 국군방첩사령관",
+              "tags": ["군인"],
+              "stage": "1심 선고",
+              "status": "내란 1심 징역18년(26.9.21), 2심 진행(12.3 첫 공판). 무인기 2심 10년",
+              "asOf": "2026-12-04",
+              "sources": ["https://www.khan.co.kr/article/202609212126015/", "https://newstapa.org/article/a8Ow4", "https://www.hankyung.com/article/2026120405101"]
+            },
+            {
+              "name": "이진우",
+              "role": "前 수도방위사령관",
+              "tags": ["군인"],
+              "stage": "1심 선고",
+              "status": "1심 징역15년(2026.9.21), 2심 진행 중(12.3 첫 공판)",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.khan.co.kr/article/202609211557001", "https://newstapa.org/article/a8Ow4"]
+            },
+            {
+              "name": "곽종근",
+              "role": "前 육군특수전사령관",
+              "tags": ["군인"],
+              "stage": "1심 선고",
+              "status": "1심 징역9년(2026.9.21), 쌍방 항소로 2심 진행 중",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.mt.co.kr/society/2026/09/21/2026092113500857350", "https://imnews.imbc.com/news/2026/society/article/6854541_36918.html"]
+            }
           ]
         },
         {
           "name": "특수전 / 작전부대 지휘관",
           "persons": [
-            { "name": "이상현", "role": "前 제1공수특전여단장", "tags": ["특수전"] },
-            { "name": "안무성", "role": "前 제9공수특전여단장", "tags": ["특수전"] },
-            { "name": "김현태", "role": "前 제707특수임무단장", "tags": ["특수전"] },
-            { "name": "구삼회", "role": "前 제2기갑여단장", "tags": ["군인"] }
+            {
+              "name": "이상현",
+              "role": "前 제1공수특전여단장",
+              "tags": ["특수전"],
+              "stage": "1심 선고",
+              "status": "1심 징역 10년·법정구속(26.8.27), 쌍방항소로 서울고법 2심 진행",
+              "asOf": "2026-11-17",
+              "sources": ["https://www.etoday.co.kr/news/view/2618848", "https://www.fnnews.com/news/202611171334355713"]
+            },
+            {
+              "name": "안무성",
+              "role": "前 제9공수특전여단장",
+              "tags": ["특수전"],
+              "stage": "1심 선고",
+              "status": "1심 무죄(26.10.30), 특검 항소로 2심 진행",
+              "asOf": "2026-11-05",
+              "sources": ["https://www.mindlenews.com/news/articleView.html?idxno=22985", "https://sstpnews.com/news/view/1065582507718121"]
+            },
+            {
+              "name": "김현태",
+              "role": "前 제707특수임무단장",
+              "tags": ["특수전"],
+              "stage": "1심 선고",
+              "status": "1심 징역 12년·법정구속(26.8.27), 쌍방항소로 서울고법 2심 진행",
+              "asOf": "2026-11-17",
+              "sources": ["https://www.etoday.co.kr/news/view/2618848", "https://www.newdaily.co.kr/site/data/html/2026/11/02/2026110200360.html"]
+            },
+            {
+              "name": "구삼회",
+              "role": "前 제2기갑여단장",
+              "tags": ["군인"],
+              "stage": "1심 선고",
+              "status": "1심 무죄(26.10.30, 햄버거 회동), 특검 항소로 2심 진행",
+              "asOf": "2026-11-05",
+              "sources": ["https://www.khan.co.kr/article/202610301056001/", "https://sstpnews.com/news/view/1065582507718121"]
+            }
           ]
         },
         {
           "name": "정보 / 보안 / 수사 기관",
           "persons": [
-            { "name": "노상원", "role": "前 육군정보학교장", "tags": ["정보"] },
-            { "name": "문상호", "role": "前 정보사령관", "tags": ["정보"] },
-            { "name": "김대우", "role": "前 방첩사 수사단장", "tags": ["방첩"] },
-            { "name": "김봉규", "role": "前 정보사 신문단장", "tags": ["정보"] },
-            { "name": "고동희", "role": "前 정보사 계획처장", "tags": ["정보"] },
-            { "name": "정성욱", "role": "前 합참 정보운영실장", "tags": ["정보"] },
-            { "name": "김상용", "role": "前 국조본 차장", "tags": ["수사"] },
-            { "name": "박헌수", "role": "前 국방부조사본부장", "tags": ["수사"] },
-            { "name": "윤승영", "role": "前 국수본 수사기획조정관", "tags": ["수사"] },
-            { "name": "김용군", "role": "前 제3야전군 헌병대장", "tags": ["헌병"] },
-            { "name": "목현태", "role": "前 국회경비대장", "tags": ["경비"] }
+            {
+              "name": "노상원",
+              "role": "前 국군정보사령관",
+              "tags": ["정보"],
+              "stage": "1심 선고",
+              "status": "1심 징역 18년(26.2.19), 2심 징역 30년 구형·27.1.26 선고 예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://newstapa.org/article/a8Ow4", "https://www.fnnews.com/news/202610291810109721"]
+            },
+            {
+              "name": "문상호",
+              "role": "前 정보사령관",
+              "tags": ["정보"],
+              "stage": "1심 선고",
+              "status": "내란 1심 징역 12년(26.9.21) 2심 진행, 명단누설 1심 2년·2심 12.15 선고예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.fnnews.com/news/202609211610109232", "https://www.fnnews.com/news/202611241506299608", "https://newstapa.org/article/a8Ow4"]
+            },
+            {
+              "name": "김대우",
+              "role": "前 방첩사 수사단장",
+              "tags": ["방첩"],
+              "stage": "1심 선고",
+              "status": "1심 징역 5년·법정구속(26.8.27), 쌍방항소로 서울고법 2심 진행",
+              "asOf": "2026-11-17",
+              "sources": ["https://www.etoday.co.kr/news/view/2618848", "https://www.fnnews.com/news/202611171334355713"]
+            },
+            {
+              "name": "김봉규",
+              "role": "前 정보사 중앙신문단장",
+              "tags": ["정보"],
+              "stage": "1심 선고",
+              "status": "내란 1심 징역 7년(26.8.27) 2심 진행, 명단누설 1심 1년6월·2심 12.15 선고예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.etoday.co.kr/news/view/2618848", "https://www.fnnews.com/news/202611171334355713", "https://newstapa.org/article/a8Ow4"]
+            },
+            {
+              "name": "고동희",
+              "role": "前 정보사 계획처장",
+              "tags": ["정보"],
+              "stage": "1심 선고",
+              "status": "1심 무죄(26.8.27, 국헌문란 목적 불인정), 특검 항소로 2심 진행",
+              "asOf": "2026-11-17",
+              "sources": ["https://www.etoday.co.kr/news/view/2618848", "https://www.fnnews.com/news/202611171334355713"]
+            },
+            {
+              "name": "정성욱",
+              "role": "前 정보사 100여단 2사업단장",
+              "tags": ["정보"],
+              "stage": "1심 선고",
+              "status": "내란 1심 징역 7년(26.8.27) 2심 진행, 명단누설 1심 1년·2심 12.15 선고예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.etoday.co.kr/news/view/2618848", "https://www.fnnews.com/news/202611171334355713", "https://newstapa.org/article/a8Ow4"]
+            },
+            {
+              "name": "김상용",
+              "role": "前 국방부조사본부 차장",
+              "tags": ["수사"],
+              "stage": "1심 선고",
+              "status": "1심 무죄(26.10.30), 특검 항소로 2심 진행",
+              "asOf": "2026-11-05",
+              "sources": ["https://www.mindlenews.com/news/articleView.html?idxno=22985", "https://sstpnews.com/news/view/1065582507718121"]
+            },
+            {
+              "name": "박헌수",
+              "role": "前 국방부조사본부장",
+              "tags": ["수사"],
+              "stage": "1심 선고",
+              "status": "1심 무죄(26.8.27, 체포 목적 인식 불인정), 특검 항소로 2심 진행",
+              "asOf": "2026-11-17",
+              "sources": ["https://www.etoday.co.kr/news/view/2618848", "https://www.fnnews.com/news/202611171334355713"]
+            },
+            {
+              "name": "윤승영",
+              "role": "前 국수본 수사기획조정관",
+              "tags": ["수사"],
+              "stage": "1심 선고",
+              "status": "1심 무죄(26.2.19), 특검 항소·2심 징역 10년 구형, 27.1.26 선고 예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.freezinenews.com/news/articleView.html?idxno=31079", "https://www.khan.co.kr/article/202611051945001/"]
+            },
+            {
+              "name": "김용군",
+              "role": "前 제3야전군사령부 헌병대장",
+              "tags": ["헌병"],
+              "stage": "1심 선고",
+              "status": "1심 무죄(26.2.19), 특검 항소·2심 징역 10년 구형, 27.1.26 선고 예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.freezinenews.com/news/articleView.html?idxno=31079", "https://www.khan.co.kr/article/202611051945001/"]
+            },
+            {
+              "name": "목현태",
+              "role": "前 국회경비대장",
+              "tags": ["경비"],
+              "stage": "1심 선고",
+              "status": "1심 징역 3년(26.2.19), 2심 징역 12년 구형·27.1.26 선고 예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://newstapa.org/article/a8Ow4", "https://www.fnnews.com/news/202610291810109721"]
+            }
           ]
         },
         {
           "name": "경찰",
           "persons": [
-            { "name": "조지호", "role": "前 경찰청장", "tags": ["경찰"] },
-            { "name": "김봉식", "role": "前 서울특별시경찰청장", "tags": ["경찰"] },
-            { "name": "이호영", "role": "前 경찰청 차장", "tags": ["경찰"] },
-            { "name": "임정주", "role": "前 경찰청 경비국장", "tags": ["경찰"] }
+            {
+              "name": "조지호",
+              "role": "前 경찰청장",
+              "tags": ["경찰"],
+              "stage": "1심 선고",
+              "status": "1심 징역 12년(26.2.19), 2심 징역 20년 구형·27.1.26 선고 예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://www.fnnews.com/news/202610291810109721", "https://www.khan.co.kr/article/202611051945001/"]
+            },
+            {
+              "name": "김봉식",
+              "role": "前 서울특별시경찰청장",
+              "tags": ["경찰"],
+              "stage": "1심 선고",
+              "status": "1심 징역 10년(26.2.19), 2심 징역 15년 구형·27.1.26 선고 예정",
+              "asOf": "2026-12-03",
+              "sources": ["https://v.daum.net/v/20260225180325914?f=p", "https://www.fnnews.com/news/202610291810109721"]
+            },
+            {
+              "name": "이호영",
+              "role": "前 경찰청 차장",
+              "tags": ["경찰"]
+            },
+            {
+              "name": "임정주",
+              "role": "前 경찰청 경비국장",
+              "tags": ["경찰"],
+              "stage": "수사중",
+              "status": "26.4.14 경찰 특수본이 불구속 송치, 이후 기소 여부 미확인",
+              "asOf": "2026-04-14",
+              "sources": ["https://www.seoul.co.kr/news/society/2026/04/14/20260414500262", "https://v.daum.net/v/20260414174200354"]
+            }
           ]
         }
       ]
@@ -82,16 +308,72 @@
       "description": "내란 계획 수립에 참여하거나 모의에 가담한 인물",
       "color": "yellow",
       "persons": [
-        { "name": "정진팔", "role": "前 합동참모차장 / 계엄부사령관", "tags": ["군인"] },
-        { "name": "강호필", "role": "前 지상작전사령관", "tags": ["군인"] },
-        { "name": "원천희", "role": "前 국방정보본부장", "tags": ["정보"] },
-        { "name": "조창래", "role": "前 국방정책실장", "tags": ["국방부"] },
-        { "name": "최병옥", "role": "前 국방비서관", "tags": ["대통령실"] },
-        { "name": "인성환", "role": "前 국가안보실 제2차장", "tags": ["대통령실"] },
-        { "name": "오영대", "role": "前 국방부 인사기획관", "tags": ["국방부"] },
-        { "name": "김철진", "role": "前 국방부 군사보좌관", "tags": ["군인"] },
-        { "name": "이재식", "role": "前 합참 전비태세검열차장", "tags": ["군인"] },
-        { "name": "김준영", "role": "前 경기남부경찰청장", "tags": ["경찰"] }
+        {
+          "name": "정진팔",
+          "role": "前 합동참모차장 / 계엄부사령관",
+          "tags": ["군인"],
+          "stage": "기소·1심 진행",
+          "status": "종합특검 기소(2026.7.2), 징역 13년 구형, 12.24 1심 선고 예정; 국방부 파면",
+          "asOf": "2026-12-02",
+          "sources": ["https://www.sano.co.kr/%EA%B9%80%EB%AA%85%EC%88%98-%ED%95%A9%EC%B0%B8%EC%9D%98%EC%9E%A5-%EA%B5%AC%ED%98%95-%EC%A7%95%EC%97%AD-15%EB%85%84-%EC%84%A0%EA%B3%A0-%EB%8B%A4%EC%9D%8C%EB%8B%AC-24%EC%9D%BC-%EB%82%B4%EB%9E%80", "https://www.minplusnews.com/news/articleView.html?idxno=18756", "https://view.asiae.co.kr/article/2026021117405144168"]
+        },
+        {
+          "name": "강호필",
+          "role": "前 지상작전사령관",
+          "tags": ["군인"],
+          "stage": "기소·1심 진행",
+          "status": "종합특검 불구속 기소(2026.8.14), 혐의 부인; 12.22 공판 속행",
+          "asOf": "2026-11-30",
+          "sources": ["https://www.news1.kr/society/court-prosecution/6370424", "https://newstapa.org/article/a8Ow4"]
+        },
+        {
+          "name": "원천희",
+          "role": "前 국방정보본부장",
+          "tags": ["정보"]
+        },
+        {
+          "name": "조창래",
+          "role": "前 국방정책실장",
+          "tags": ["국방부"]
+        },
+        {
+          "name": "최병옥",
+          "role": "前 국방비서관",
+          "tags": ["대통령실"]
+        },
+        {
+          "name": "인성환",
+          "role": "前 국가안보실 제2차장",
+          "tags": ["대통령실"]
+        },
+        {
+          "name": "오영대",
+          "role": "前 국방부 인사기획관",
+          "tags": ["국방부"]
+        },
+        {
+          "name": "김철진",
+          "role": "前 국방부 군사보좌관",
+          "tags": ["군인"]
+        },
+        {
+          "name": "이재식",
+          "role": "前 합참 전비태세검열차장",
+          "tags": ["군인"],
+          "stage": "기소·1심 진행",
+          "status": "종합특검 기소(2026.7.2), 징역 12년 구형, 12.24 1심 선고 예정",
+          "asOf": "2026-12-02",
+          "sources": ["https://www.sano.co.kr/%EA%B9%80%EB%AA%85%EC%88%98-%ED%95%A9%EC%B0%B8%EC%9D%98%EC%9E%A5-%EA%B5%AC%ED%98%95-%EC%A7%95%EC%97%AD-15%EB%85%84-%EC%84%A0%EA%B3%A0-%EB%8B%A4%EC%9D%8C%EB%8B%AC-24%EC%9D%BC-%EB%82%B4%EB%9E%80", "https://www.newstomato.com/ReadNews.aspx?no=1308893", "https://www.minplusnews.com/news/articleView.html?idxno=18756"]
+        },
+        {
+          "name": "김준영",
+          "role": "前 경기남부경찰청장",
+          "tags": ["경찰"],
+          "stage": "수사중",
+          "status": "선관위·선거연수원 경력 배치 혐의로 2026.4.9 검찰 불구속 송치; 기소 여부 미확인",
+          "asOf": "2026-04-09",
+          "sources": ["https://www.mt.co.kr/society/2026/04/09/2026040916364384830", "https://biz.heraldcorp.com/article/10713942"]
+        }
       ]
     },
     {
@@ -100,12 +382,60 @@
       "description": "대통령실 및 행정부 수사 대상 인물",
       "color": "blue",
       "persons": [
-        { "name": "신원식", "role": "前 국가안보실장", "tags": ["대통령실"] },
-        { "name": "정진석", "role": "前 대통령비서실장", "tags": ["대통령실"] },
-        { "name": "박종준", "role": "前 대통령경호처장", "tags": ["대통령실"] },
-        { "name": "최상목", "role": "前 부총리 겸 기획재정부장관", "tags": ["행정부"] },
-        { "name": "조태용", "role": "前 국가정보원장", "tags": ["정보기관"] },
-        { "name": "조태열", "role": "前 외교부장관", "tags": ["행정부"] }
+        {
+          "name": "신원식",
+          "role": "前 국가안보실장",
+          "tags": ["대통령실"],
+          "stage": "기소·1심 진행",
+          "status": "종합특검 불구속 기소(2026.8.12), 1심 첫 재판서 혐의 부인",
+          "asOf": "2026-09-16",
+          "sources": ["https://www.dt.co.kr/article/12078012", "https://www.edaily.co.kr/News/Read?newsId=04080326645645392&mediaCodeNo=257", "https://newstapa.org/article/a8Ow4"]
+        },
+        {
+          "name": "정진석",
+          "role": "前 대통령비서실장",
+          "tags": ["대통령실"],
+          "stage": "1심 선고",
+          "status": "헌법재판관 미임명·지명 사건 1심 징역 2년(법정구속 면제, 2026.11.30), 항소 의사",
+          "asOf": "2026-11-30",
+          "sources": ["https://www.hankyung.com/article/2026113093497", "https://newstapa.org/article/a8Ow4"]
+        },
+        {
+          "name": "박종준",
+          "role": "前 대통령경호처장",
+          "tags": ["대통령실"],
+          "stage": "확정",
+          "status": "체포방해 징역 3년 확정(2026.11.5); 비화폰 삭제 별건은 2심 징역 1년 후 상고심",
+          "asOf": "2026-12-03",
+          "sources": ["https://weekly.khan.co.kr/article/202611051509001/", "https://news.tf.co.kr/read/life/2376237.htm", "https://newstapa.org/article/a8Ow4"]
+        },
+        {
+          "name": "최상목",
+          "role": "前 부총리 겸 기획재정부장관",
+          "tags": ["행정부"],
+          "stage": "기소·1심 진행",
+          "status": "2026.2 첫 공판 후 재판부 기피로 중단, 대법원 재항고 결정 대기",
+          "asOf": "2026-12-01",
+          "sources": ["https://news.nate.com/view/20261201n29763", "https://newstapa.org/article/a8Ow4"]
+        },
+        {
+          "name": "조태용",
+          "role": "前 국가정보원장",
+          "tags": ["정보기관"],
+          "stage": "확정",
+          "status": "정치관여·위증 등 징역 2년6월 확정(2026.11.18); 계엄 정당화 메시지 별건 기소",
+          "asOf": "2026-12-02",
+          "sources": ["https://www.lawtimes.co.kr/news/articleView.html?idxno=229642", "https://seoul.co.kr/news/plan/emergency-martial-law/2026/12/02/20261202500285"]
+        },
+        {
+          "name": "조태열",
+          "role": "前 외교부장관",
+          "tags": ["행정부"],
+          "stage": "미기소",
+          "status": "계엄 국무회의·정당화 메시지 관련 참고인 조사만(2025.7 내란특검, 2026.4 종합특검)",
+          "asOf": "2026-04-22",
+          "sources": ["https://www.khan.co.kr/article/202604222107001/", "https://v.daum.net/v/20250719144504444"]
+        }
       ]
     },
     {
@@ -114,69 +444,472 @@
       "description": "계엄 집행 과정에서 경찰력 동원 및 협조에 관여한 경찰 관련 인물",
       "color": "purple",
       "persons": [
-        { "name": "김준영", "role": "前 경기남부경찰청장", "tags": ["경찰"] },
-        { "name": "문진영", "role": "前 과천경찰서장", "tags": ["경찰"] },
-        { "name": "강상문", "role": "前 서울영등포경찰서장", "tags": ["경찰"] },
-        { "name": "김재광", "role": "前 수원서부경찰서장", "tags": ["경찰"] }
+        {
+          "name": "문진영",
+          "role": "前 과천경찰서장",
+          "tags": ["경찰"]
+        },
+        {
+          "name": "강상문",
+          "role": "前 서울영등포경찰서장",
+          "tags": ["경찰"]
+        },
+        {
+          "name": "김재광",
+          "role": "前 수원서부경찰서장",
+          "tags": ["경찰"]
+        }
       ]
     },
     {
       "id": 6,
       "name": "선전 / 선동 관련 - 국회의원",
-      "description": "내란 옹호 및 선전선동 혐의로 피고발된 국민의힘 소속 국회의원",
+      "description": "내란 옹호 및 선전선동 혐의로 피고발된 국민의힘 소속 국회의원. 관저 집결 45명 고발건은 내란특검이 무혐의 처분했고, 이 중 4명은 종합특검이 특수공무집행방해로 기소",
       "color": "pink",
       "persons": [
-        { "name": "권성동", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "권영세", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "윤상현", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "나경원", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김기현", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "이철규", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "유상범", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "박성민", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김장겸", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "박충권", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "강대식", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "강민국", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김승수", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "이인선", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "권영진", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김민전", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김종양", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "박대출", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "서일준", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "서천호", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "이종욱", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "정점식", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "장동혁", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "강승규", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "박성훈", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "정동만", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "구자근", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "강명구", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김석기", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김정재", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "이상휘", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "송언석", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "이만희", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "임이자", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "임종득", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "조지연", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "강선영", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김위상", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "박준태", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "최수진", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "엄태영", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "박상웅", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "최은석", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "조배숙", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김선교", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "조은희", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김은혜", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "이달희", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "신동욱", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "성일종", "role": "국회의원", "tags": ["정치인"] },
-        { "name": "김민수", "role": "국회의원", "tags": ["정치인"] }
+        {
+          "name": "권성동",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "고발·처분 미확인",
+          "status": "민주당 내란선전 고발(25.1.2), 처분 결과 보도 미확인",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.khan.co.kr/article/202501021737001"]
+        },
+        {
+          "name": "권영세",
+          "role": "국회의원",
+          "tags": ["정치인"]
+        },
+        {
+          "name": "윤상현",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "기소·1심 진행",
+          "status": "종합특검 특수공무집행방해 불구속기소(26.8.14), 12.10 첫 공판",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.khan.co.kr/article/202608141449011", "https://newspim.com/news/view/20261204000896", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "나경원",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "기소·1심 진행",
+          "status": "종합특검 특수공무집행방해 불구속기소(26.8.14), 12.10 첫 공판",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.khan.co.kr/article/202608141449011", "https://newspim.com/news/view/20261204000896", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김기현",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "기소·1심 진행",
+          "status": "종합특검 특수공무집행방해 불구속기소(26.8.14), 12.10 첫 공판",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.khan.co.kr/article/202608141449011", "https://newspim.com/news/view/20261204000896", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "이철규",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "유상범",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "박성민",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김장겸",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "박충권",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "강대식",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "강민국",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김승수",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "이인선",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "권영진",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "기소·1심 진행",
+          "status": "종합특검 특수공무집행방해 불구속기소(26.8.14), 12.10 첫 공판",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.khan.co.kr/article/202608141449011", "https://newspim.com/news/view/20261204000896", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김민전",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김종양",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "박대출",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "서일준",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "서천호",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "이종욱",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "정점식",
+          "role": "국회의원 · 국민의힘 원내대표",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.newsis.com/view/NISX20260610_0003663751"]
+        },
+        {
+          "name": "장동혁",
+          "role": "국회의원 · 국민의힘 당대표",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://newsis.com/view/NISX20261203_0003894143"]
+        },
+        {
+          "name": "강승규",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "박성훈",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://imnews.imbc.com/replay/2026/nwdesk/article/6794336_37004.html"]
+        },
+        {
+          "name": "정동만",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "구자근",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "강명구",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김석기",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김정재",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "이상휘",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "송언석",
+          "role": "국회의원 (前 국민의힘 원내대표)",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의; 표결방해 수사 참고인",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.newsis.com/view/NISX20260610_0003663751"]
+        },
+        {
+          "name": "이만희",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "임이자",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의; 표결방해 수사 참고인",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "임종득",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "조지연",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의; 표결방해 수사 참고인",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "강선영",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김위상",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "박준태",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "최수진",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "엄태영",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "박상웅",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "고발·처분 미확인",
+          "status": "민주당 내란선전 고발(25.1.2), 처분 결과 보도 미확인",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.khan.co.kr/article/202501021737001"]
+        },
+        {
+          "name": "최은석",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "조배숙",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김선교",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "조은희",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "김은혜",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "이달희",
+          "role": "국회의원",
+          "tags": ["정치인"],
+          "stage": "불기소",
+          "status": "관저 집결 고발건 내란특검 무혐의, 종합특검 기소 대상 아님",
+          "asOf": "2026-12-06",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311353", "https://www.mediawatch.kr/news/article.html?no=260686", "https://www.segye.com/newsView/20260629517404"]
+        },
+        {
+          "name": "신동욱",
+          "role": "국회의원",
+          "tags": ["정치인"]
+        },
+        {
+          "name": "성일종",
+          "role": "국회의원",
+          "tags": ["정치인"]
+        },
+        {
+          "name": "김민수",
+          "role": "국회의원",
+          "tags": ["정치인"]
+        }
       ]
     },
     {
@@ -185,10 +918,38 @@
       "description": "내란 옹호 발언 및 선동 활동에 관여한 종교 지도자",
       "color": "yellow",
       "persons": [
-        { "name": "전광훈", "role": "사랑제일교회 담임목사", "tags": ["종교인"] },
-        { "name": "고병찬", "role": "운정참존교회 담임목사", "tags": ["종교인"] },
-        { "name": "심하보", "role": "은평제일교회 담임목사", "tags": ["종교인"] },
-        { "name": "손현보", "role": "세계로교회 담임목사", "tags": ["종교인"] }
+        {
+          "name": "전광훈",
+          "role": "사랑제일교회 담임목사",
+          "tags": ["종교인"],
+          "stage": "기소·1심 진행",
+          "status": "서부지법 난입 교사 혐의 구속기소·보석. 징역5년 구형, 2027.1.13 선고 예정",
+          "asOf": "2026-10-21",
+          "sources": ["https://www.news1.kr/society/court-prosecution/6327663", "https://www.hankookilbo.com/news/article/A2026102116390002204", "https://www.sisajournal.com/news/articleView.html?idxno=361079"]
+        },
+        {
+          "name": "고병찬",
+          "role": "운정참존교회 담임목사",
+          "tags": ["종교인"],
+          "stage": "불송치",
+          "status": "서부지법 관련 내란선동 고발, 경기북부경찰청 혐의없음 불송치(2025.7)",
+          "asOf": "2025-07-15",
+          "sources": ["https://www.christiantoday.co.kr/news/369510", "https://www.jayupress.com/news/articleView.html?idxno=42284"]
+        },
+        {
+          "name": "심하보",
+          "role": "은평제일교회 담임목사",
+          "tags": ["종교인"]
+        },
+        {
+          "name": "손현보",
+          "role": "세계로교회 담임목사",
+          "tags": ["종교인"],
+          "stage": "수사중",
+          "status": "서부지법 관련 내란선동 고발(2025.11), 경찰 고발인 조사. 처분 미확인",
+          "asOf": "2025-12-02",
+          "sources": ["https://www.nocutnews.co.kr/news/6423718", "https://www.nocutnews.co.kr/news/6437077", "https://v.daum.net/v/3lC8zxZvXx"]
+        }
       ]
     },
     {
@@ -197,10 +958,42 @@
       "description": "내란 옹호 보도 및 편향 보도에 관여한 언론 관계자",
       "color": "pink",
       "persons": [
-        { "name": "박장범", "role": "KBS 사장", "tags": ["언론인"] },
-        { "name": "방준오", "role": "조선일보 사장", "tags": ["언론인"] },
-        { "name": "홍준호", "role": "조선일보 부사장", "tags": ["언론인"] },
-        { "name": "최재현", "role": "前 KBS 보도국장", "tags": ["언론인"] }
+        {
+          "name": "박장범",
+          "role": "前 KBS 사장",
+          "tags": ["언론인"],
+          "stage": "수사중",
+          "status": "계엄방송 준비 의혹 경찰·특검 무혐의 종결 후 2026.2 내란선동 재고발",
+          "asOf": "2026-02-09",
+          "sources": ["https://news.nate.com/view/20260209n30824", "https://imnews.imbc.com/news/2026/society/article/6861048_36918.html", "http://www.journalist.or.kr/news/article.html?no=62160"]
+        },
+        {
+          "name": "방준오",
+          "role": "조선일보 사장",
+          "tags": ["언론인"],
+          "stage": "고발·처분 미확인",
+          "status": "'헌법재판관 토벌' 광고 게재로 2025.1 내란선전 등 고발. 처분 보도 없음",
+          "asOf": "2025-01-24",
+          "sources": ["https://www.mediatoday.co.kr/news/articleView.html?idxno=323972", "https://imnews.imbc.com/news/2025/society/article/6680589_36718.html"]
+        },
+        {
+          "name": "홍준호",
+          "role": "조선일보 부사장",
+          "tags": ["언론인"],
+          "stage": "고발·처분 미확인",
+          "status": "'헌법재판관 토벌' 광고 게재로 2025.1 내란선전 등 고발(발행인). 처분 미확인",
+          "asOf": "2025-01-24",
+          "sources": ["https://www.mediatoday.co.kr/news/articleView.html?idxno=323972"]
+        },
+        {
+          "name": "최재현",
+          "role": "前 KBS 보도국장",
+          "tags": ["언론인"],
+          "stage": "수사중",
+          "status": "계엄방송 준비 의혹 방송법 고발 무혐의 후 2026.2 내란선동 등 재고발",
+          "asOf": "2026-02-09",
+          "sources": ["https://news.nate.com/view/20260209n30824", "https://www.mediatoday.co.kr/news/articleView.html?idxno=322951"]
+        }
       ]
     },
     {
@@ -209,17 +1002,93 @@
       "description": "온라인 플랫폼을 통해 내란 옹호 및 선동 활동에 관여한 인물",
       "color": "red",
       "persons": [
-        { "name": "공병호", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "김상진", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "김성원", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "이길우", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "안정권", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "고성국", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "이봉규", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "배승희", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "권세민", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "한정석", "role": "유튜버", "tags": ["유튜버"] },
-        { "name": "권유", "role": "유튜버", "tags": ["유튜버"] }
+        {
+          "name": "공병호",
+          "role": "유튜버",
+          "tags": ["유튜버"],
+          "stage": "고발·처분 미확인",
+          "status": "2025.1 민주당이 계엄 옹호 유튜버로 내란선전 고발. 처분 보도 없음",
+          "asOf": "2025-01-10",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311374", "https://www.newsis.com/view/NISX20250110_0003028230"]
+        },
+        {
+          "name": "김상진",
+          "role": "유튜버",
+          "tags": ["유튜버"],
+          "stage": "고발·처분 미확인",
+          "status": "2025.1 민주당이 '김상진tv' 운영자로 내란선전 고발. 처분 보도 없음",
+          "asOf": "2025-01-10",
+          "sources": ["https://www.mediaus.co.kr/news/articleView.html?idxno=311374", "https://www.newsis.com/view/NISX20250110_0003028230"]
+        },
+        {
+          "name": "김성원",
+          "role": "유튜버",
+          "tags": ["유튜버"],
+          "stage": "수사중",
+          "status": "그라운드C 운영자. 내란선전(2025.1)·서부지법 선동(2025.11) 고발, 처분 미확인",
+          "asOf": "2025-12-02",
+          "sources": ["https://www.nocutnews.co.kr/news/6423718", "https://www.mediaus.co.kr/news/articleView.html?idxno=311374", "https://www.nocutnews.co.kr/news/6437077"]
+        },
+        {
+          "name": "이길우",
+          "role": "유튜버",
+          "tags": ["유튜버"]
+        },
+        {
+          "name": "안정권",
+          "role": "유튜버",
+          "tags": ["유튜버"],
+          "stage": "고발·처분 미확인",
+          "status": "2025.6 촛불행동이 김계리와 함께 내란 방조·선동 고발. 처분 보도 없음",
+          "asOf": "2025-06-04",
+          "sources": ["https://imnews.imbc.com/news/2025/society/article/6722504_36718.html", "https://news.tf.co.kr/read/life/2211748.htm"]
+        },
+        {
+          "name": "고성국",
+          "role": "유튜버",
+          "tags": ["유튜버"],
+          "stage": "고발·처분 미확인",
+          "status": "2025.1.2 민주당이 계엄 옹호로 내란선전 고발(국수본). 처분 보도 없음",
+          "asOf": "2025-01-02",
+          "sources": ["https://www.khan.co.kr/article/202501021737001", "https://www.etnews.com/20250102000306"]
+        },
+        {
+          "name": "이봉규",
+          "role": "유튜버",
+          "tags": ["유튜버"],
+          "stage": "고발·처분 미확인",
+          "status": "2025.1.2 민주당이 계엄 옹호로 내란선전 고발(국수본). 처분 보도 없음",
+          "asOf": "2025-01-02",
+          "sources": ["https://www.khan.co.kr/article/202501021737001", "https://www.etnews.com/20250102000306"]
+        },
+        {
+          "name": "배승희",
+          "role": "유튜버",
+          "tags": ["유튜버"],
+          "stage": "고발·처분 미확인",
+          "status": "2025.1.2 민주당이 계엄 옹호로 내란선전 고발(국수본). 처분 보도 없음",
+          "asOf": "2025-01-02",
+          "sources": ["https://www.khan.co.kr/article/202501021737001", "https://www.etnews.com/20250102000306"]
+        },
+        {
+          "name": "권세민",
+          "role": "유튜버",
+          "tags": ["유튜버"]
+        },
+        {
+          "name": "한정석",
+          "role": "유튜버",
+          "tags": ["유튜버"],
+          "stage": "고발·처분 미확인",
+          "status": "'자유TV' 운영자. 2025.2 '한강 피바다' 글로 내란선동 고발. 처분 미확인",
+          "asOf": "2025-02-24",
+          "sources": ["https://v.daum.net/v/20250224100513513", "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03821206642073800"]
+        },
+        {
+          "name": "권유",
+          "role": "유튜버",
+          "tags": ["유튜버"]
+        }
       ]
     },
     {
@@ -228,9 +1097,33 @@
       "description": "내란 옹호 활동에 관여한 법조인",
       "color": "gray",
       "persons": [
-        { "name": "배의철", "role": "변호사", "tags": ["법조인"] },
-        { "name": "김계리", "role": "변호사", "tags": ["법조인"] },
-        { "name": "신평", "role": "변호사", "tags": ["법조인"] }
+        {
+          "name": "배의철",
+          "role": "변호사",
+          "tags": ["법조인"],
+          "stage": "수사중",
+          "status": "서부지법 선동 고발(2025.11), 특검 고발건 경찰 이첩(2025.12). 처분 미확인",
+          "asOf": "2025-12-23",
+          "sources": ["https://www.nocutnews.co.kr/news/6423718", "https://m.news.nate.com/view/20251223n25930"]
+        },
+        {
+          "name": "김계리",
+          "role": "변호사",
+          "tags": ["법조인"],
+          "stage": "고발·처분 미확인",
+          "status": "2025.6 촛불행동이 '계몽' 발언 등으로 내란 방조·선동 고발. 처분 미확인",
+          "asOf": "2025-06-04",
+          "sources": ["https://imnews.imbc.com/news/2025/society/article/6722504_36718.html", "https://v.daum.net/v/20250604155302297"]
+        },
+        {
+          "name": "신평",
+          "role": "변호사",
+          "tags": ["법조인"],
+          "stage": "1심 선고",
+          "status": "尹 영장판사(서부지법) 허위비방으로 기소, 1심 징역6월·집유1년. 항소 의사",
+          "asOf": "2026-08-14",
+          "sources": ["https://www.hankookilbo.com/news/article/A2026081115340005497", "https://m.news.nate.com/view/20260814n23216", "https://www.hankookilbo.com/News/Read/A2026011813030003338"]
+        }
       ]
     },
     {
@@ -239,10 +1132,34 @@
       "description": "내란 관련 발언 또는 옹호 활동으로 피고발된 지방자치단체장",
       "color": "teal",
       "persons": [
-        { "name": "홍준표", "role": "前 대구광역시장", "tags": ["지자체장", "정치인"] },
-        { "name": "김영환", "role": "충청북도지사", "tags": ["지자체장", "정치인"] },
-        { "name": "오세훈", "role": "서울특별시장", "tags": ["지자체장", "정치인"] },
-        { "name": "이장우", "role": "대전광역시장", "tags": ["지자체장", "정치인"] }
+        {
+          "name": "홍준표",
+          "role": "前 대구광역시장",
+          "tags": ["지자체장", "정치인"],
+          "stage": "고발·처분 미확인",
+          "status": "'계엄은 해프닝' 발언으로 2025.1 대구참여연대가 내란선전 고발. 처분 미확인",
+          "asOf": "2025-01-07",
+          "sources": ["https://www.hankookilbo.com/news/article/A2025010809010001203", "https://www.ytn.co.kr/_ln/0115_202501061721228144"]
+        },
+        {
+          "name": "김영환",
+          "role": "前 충청북도지사",
+          "tags": ["지자체장", "정치인"],
+          "stage": "수사중",
+          "status": "공수처 수사권 부정 입장문으로 내란선전 고발, 2025.4 충북청 수사착수",
+          "asOf": "2025-04-18",
+          "sources": ["https://www.hankookilbo.com/News/Read/A2025041509120001621", "https://www.jbnews.com/news/articleView.html?idxno=1473724", "https://www.newsis.com/view/NISX20260604_0003655565"]
+        },
+        {
+          "name": "오세훈",
+          "role": "서울특별시장",
+          "tags": ["지자체장", "정치인"]
+        },
+        {
+          "name": "이장우",
+          "role": "前 대전광역시장",
+          "tags": ["지자체장", "정치인"]
+        }
       ]
     }
   ]

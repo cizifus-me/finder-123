@@ -34,7 +34,10 @@ document.addEventListener('DOMContentLoaded', async () => {
           (cat.subcategories || []).forEach((sub) => persons.push(...(sub.persons || [])));
           const keywordNotes = {};
           persons.forEach((p) => {
-            const note = [p.role, (p.tags || []).join(', ')].filter(Boolean).join(' · ');
+            const info = [p.role, (p.tags || []).join(', ')].filter(Boolean).join(' · ');
+            // 재판 현황이 있으면 기준일과 함께 덧붙임 (메모는 한 줄 형식이라 줄바꿈 없이)
+            const trial = p.status ? `⚖ ${p.status}${p.asOf ? ` (${p.asOf} 기준)` : ''}` : '';
+            const note = [info, trial].filter(Boolean).join(' — ');
             if (p.name && note) keywordNotes[p.name] = note;
           });
           return DataUtils.normalizeItem({
