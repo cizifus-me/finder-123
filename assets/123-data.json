@@ -1071,11 +1071,6 @@
           "sources": ["https://www.khan.co.kr/article/202501021737001", "https://www.etnews.com/20250102000306"]
         },
         {
-          "name": "권세민",
-          "role": "유튜버",
-          "tags": ["유튜버"]
-        },
-        {
           "name": "한정석",
           "role": "유튜버",
           "tags": ["유튜버"],
@@ -1083,11 +1078,6 @@
           "status": "'자유TV' 운영자. 2025.2 '한강 피바다' 글로 내란선동 고발. 처분 미확인",
           "asOf": "2025-02-24",
           "sources": ["https://v.daum.net/v/20250224100513513", "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03821206642073800"]
-        },
-        {
-          "name": "권유",
-          "role": "유튜버",
-          "tags": ["유튜버"]
         }
       ]
     },
